@@ -1,11 +1,28 @@
 /**app.wxss**/
+
+/* ========== CSS 色彩变量定义 ========== */
 page {
+  --main-green: #73d13d;       /* 主色调 - 清新绿色 */
+  --success-green: #52c41a;    /* 成功色 - 深绿色 */
+  --error-red: #ff4d4f;        /* 错误色 - 红色 */
+  --error-light-red: #ff7875;  /* 浅红色 */
+  --text-dark: #333333;        /* 文本色 - 深灰色 */
+  --text-secondary: #666666;   /* 次要文本色 */
+  --text-light: #000000;       /* 浅色文本 */
+  --bg-light-green: #f6ffed;   /* 背景色 - 浅绿色 */
+  --bg-white: #ffffff;         /* 背景色 - 白色 */
+  --bg-gray: #f0f0f0;          /* 背景色 - 灰色 */
+  --bg-gray-dark: #e0e0e0;     /* 背景色 - 深灰色 */
+  --border-light: #e8e8e8;     /* 边框色 - 浅灰色 */
+  --border-dark: #d9d9d9;      /* 边框色 - 深灰色 */
+  --tab-color: #7A7E83;        /* 标签栏颜色 */
+  
   margin: 0;
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   font-size: 32rpx;
-  color: #333333;
-  background-color: #f6ffed;
+  color: var(--text-dark);
+  background-color: var(--bg-light-green);
 }
 
 .container {
@@ -17,11 +34,11 @@ page {
 
 /* 主色调 - 清新绿色系 */
 .primary-color {
-  color: #73d13d;
+  color: var(--main-green);
 }
 
 .primary-bg {
-  background-color: #73d13d;
+  background-color: var(--main-green);
 }
 
 /* 通用内边距 */
@@ -39,38 +56,38 @@ page {
 
 /* 文本样式 */
 .text-primary {
-  color: #73d13d;
+  color: var(--main-green);
 }
 
 .text-secondary {
-  color: #666666;
+  color: var(--text-secondary);
 }
 
 .text-danger {
-  color: #ff4d4f;
+  color: var(--error-red);
 }
 
 .text-success {
-  color: #52c41a;
+  color: var(--success-green);
 }
 
 /* 标题样式 */
 .title-lg {
   font-size: 36rpx;
   font-weight: bold;
-  color: #000000;
+  color: var(--text-light);
 }
 
 .title-md {
   font-size: 32rpx;
   font-weight: 600;
-  color: #000000;
+  color: var(--text-light);
 }
 
 .title-sm {
   font-size: 28rpx;
   font-weight: 600;
-  color: #333333;
+  color: var(--text-dark);
 }
 
 /* 按钮样式 */
@@ -84,21 +101,21 @@ page {
 }
 
 .btn-primary {
-  background-color: #73d13d;
+  background-color: var(--main-green);
   color: white;
 }
 
 .btn-primary:active {
-  background-color: #52c41a;
+  background-color: var(--success-green);
 }
 
 .btn-secondary {
-  background-color: #f0f0f0;
-  color: #333333;
+  background-color: var(--bg-gray);
+  color: var(--text-dark);
 }
 
 .btn-secondary:active {
-  background-color: #e0e0e0;
+  background-color: var(--bg-gray-dark);
 }
 
 /* 卡片样式 */
@@ -117,7 +134,7 @@ page {
 /* 分隔线 */
 .divider {
   height: 1rpx;
-  background-color: #e8e8e8;
+  background-color: var(--border-light);
   margin: 16rpx 0;
 }
 

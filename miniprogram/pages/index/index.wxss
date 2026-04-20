@@ -1,7 +1,7 @@
 /**index.wxss**/
 
 .container {
-  background-color: #f6ffed;
+  background-color: var(--bg-light-green);
   min-height: 100vh;
   padding-bottom: 100rpx;
 }
@@ -21,7 +21,7 @@
 }
 
 .student-navbar {
-  background: linear-gradient(135deg, #73d13d 0%, #52c41a 100%);
+  background: linear-gradient(135deg, var(--main-green) 0%, var(--success-green) 100%);
 }
 
 .navbar-title {
@@ -39,7 +39,7 @@
   margin-top: 14rpx;
   display: inline-block;
   font-size: 22rpx;
-  background: #ff4d4f;
+  background: var(--error-red);
   color: #fff;
   padding: 6rpx 14rpx;
   border-radius: 999rpx;

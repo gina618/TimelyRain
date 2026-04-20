@@ -1,13 +1,13 @@
 /**detail.wxss**/
 
 .container {
-  background-color: #f6ffed;
+  background-color: var(--bg-light-green);
   min-height: 100vh;
   padding: 0;
 }
 
 .header {
-  background: linear-gradient(135deg, #73d13d 0%, #52c41a 100%);
+  background: linear-gradient(135deg, var(--main-green) 0%, var(--success-green) 100%);
   padding: 40rpx 32rpx;
   color: white;
 }
@@ -43,7 +43,7 @@
 }
 
 .sort-tab.active {
-  background: #73d13d;
+  background: var(--main-green);
   color: #ffffff;
   font-weight: 600;
 }
