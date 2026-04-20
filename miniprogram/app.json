@@ -1,0 +1,38 @@
+{
+  "lazyCodeLoading": "requiredComponents",
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/profile/profile",
+    "pages/admin/admin",
+    "pages/material/material",
+    "pages/ai/ai"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#73d13d",
+    "navigationBarTitleText": "时雨学库",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f6ffed"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#73d13d",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/detail/detail",
+        "text": "分类"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "个人中心"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ark-assistant",
+  "version": "1.0.0",
+  "description": "Ark AI 聊天中转云函数",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"No tests\""
+  },
+  "dependencies": {
+    "axios": "^1.15.0",
+    "wx-server-sdk": "latest"
+  }
+}

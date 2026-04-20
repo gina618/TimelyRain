@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="toolbar">
+    <button class="cleanup" bindtap="onCleanupTestData" loading="{{isCleaning}}" disabled="{{isCleaning}}">一键清理测试数据</button>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{activeTab===0?'active':''}}" bindtap="onTabChange" data-index="0">待审核资料</view>
+    <view class="tab {{activeTab===1?'active':''}}" bindtap="onTabChange" data-index="1">已审核资料</view>
+  </view>
+
+  <view class="status" wx:if="{{isLoading}}">加载中... 请稍候</view>
+
+  <view wx:if="{{!isLoading && activeTab===0}}">
+    <block wx:if="{{pendingList.length===0}}">
+      <view class="empty">暂无待审核资料</view>
+    </block>
+
+    <block wx:for="{{pendingList}}" wx:key="_id">
+      <view class="card">
+        <view class="title">{{item.title}}</view>
+        <view class="meta">分类：{{item.category || '未知'}} | 上传者：{{item.authorDisplayName || '细无声'}}</view>
+        <view class="actions">
+          <button class="pass" data-id="{{item._id}}" bindtap="onApprove">通过</button>
+          <button class="reject" data-id="{{item._id}}" bindtap="onReject">拒绝</button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{!isLoading && activeTab===1}}">
+    <block wx:if="{{reviewedList.length===0}}">
+      <view class="empty">暂无已审核/拒绝资料</view>
+    </block>
+
+    <block wx:for="{{reviewedList}}" wx:key="_id">
+      <view class="card">
+        <view class="title">{{item.title}}</view>
+        <view class="meta">分类：{{item.category || '未知'}} | 上传者：{{item.authorDisplayName || '细无声'}} | 结果：{{item.isApproved===1?'通过':'拒绝'}}</view>
+        <view class="actions">
+          <button class="delete" data-id="{{item._id}}" bindtap="onDelete">删除</button>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

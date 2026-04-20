@@ -1,0 +1,72 @@
+<view class="container">
+  <view class="loading" wx:if="{{isLoading}}">加载中...</view>
+
+  <block wx:if="{{!isLoading && material}}">
+    <!-- 资料信息 -->
+    <view class="detail-header card">
+      <view class="detail-title">{{material.title}}</view>
+      <view class="detail-meta">
+        <view class="meta-item">
+          <view class="meta-label">作者</view>
+          <view class="meta-value">{{material.authorDisplayName || '细无声'}}</view>
+        </view>
+        <view class="meta-item">
+          <view class="meta-label">分类</view>
+          <view class="meta-value">{{material.categoryName}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作栏 -->
+    <view class="action-bar">
+      <view class="action-item" bindtap="onLike">
+        <view class="action-icon">{{liked ? '❤️' : '🤍'}}</view>
+        <view class="action-text">{{likes}} 赞</view>
+      </view>
+      <view class="action-item" bindtap="onCollect">
+        <view class="action-icon">{{collected ? '⭐' : '☆'}}</view>
+        <view class="action-text">{{favorites}} 收藏</view>
+      </view>
+      <view class="action-item" bindtap="onShare">
+        <view class="action-icon">📄</view>
+        <view class="action-text">分享</view>
+      </view>
+      <view class="action-item" bindtap="onAIGuide">
+        <view class="action-icon">🤖</view>
+        <view class="action-text">{{aiGuideLoading ? '解析中' : 'AI帮读'}}</view>
+      </view>
+      <view class="action-item">
+        <view class="action-icon">👁</view>
+        <view class="action-text">{{views}} 浏览</view>
+      </view>
+    </view>
+
+    <!-- 文件信息 -->
+    <view class="file-section">
+      <view class="section-title">文件信息</view>
+      <view class="file-card card">
+        <image wx:if="{{material.filePath && (material.filePath.includes('.jpg') || material.filePath.includes('.png') || material.filePath.includes('.jpeg'))}}" src="{{material.filePath}}" mode="aspectFit" bindlongpress="onImageLongPress" />
+        <view wx:else>
+          <view class="file-name">{{material.title}}.pdf</view>
+          <view class="file-size">大小: 未知</view>
+          <view class="file-type">格式: PDF</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 下载按钮 -->
+    <view class="download-section">
+      <button class="btn btn-primary download-btn" bindtap="onDownload">下载资料</button>
+    </view>
+
+    <!-- 编辑删除按钮 -->
+    <view class="edit-section" wx:if="{{canEdit || canDelete}}">
+      <view class="edit-buttons">
+        <button wx:if="{{canEdit}}" class="btn btn-secondary edit-btn" bindtap="onEdit">编辑资料</button>
+        <button wx:if="{{canDelete}}" class="btn btn-danger delete-btn" bindtap="onDelete">删除资料</button>
+      </view>
+    </view>
+  </block>
+
+  <view class="bottom-gap"></view>
+</view>

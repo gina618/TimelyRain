@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="header">
+    <view class="title">分类资料</view>
+  </view>
+
+  <view class="toolbox">
+    <view class="sort-tabs">
+      <view class="sort-tab {{sortType === 'createTime' ? 'active' : ''}}" data-sort="createTime" bindtap="onSortTabTap">最新上传</view>
+      <view class="sort-tab {{sortType === 'downloadCount' ? 'active' : ''}}" data-sort="downloadCount" bindtap="onSortTabTap">最高热度</view>
+    </view>
+
+    <view class="filter-row">
+      <view class="filter-chip {{formatFilter === 'all' ? 'active' : ''}}" data-format="all" bindtap="onFormatFilterTap">全部</view>
+      <view class="filter-chip {{formatFilter === 'pdf' ? 'active' : ''}}" data-format="pdf" bindtap="onFormatFilterTap">PDF</view>
+      <view class="filter-chip {{formatFilter === 'image' ? 'active' : ''}}" data-format="image" bindtap="onFormatFilterTap">图片</view>
+      <view class="filter-chip {{formatFilter === 'word' ? 'active' : ''}}" data-format="word" bindtap="onFormatFilterTap">Word</view>
+    </view>
+
+    <view class="search-box">
+      <input class="search-input" value="{{searchKeyword}}" placeholder="在当前分类搜索资料标题" bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearchConfirm" />
+      <view class="search-btn" bindtap="onSearchConfirm">搜索</view>
+      <view wx:if="{{searchKeyword}}" class="search-clear" bindtap="onClearSearch">清空</view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{isLoading && materials.length === 0}}">加载中...</view>
+
+  <view class="empty" wx:if="{{!isLoading && materials.length === 0}}">
+    <view class="empty-illustration">☔</view>
+    <view class="empty-title">这里暂时还没有雨滴</view>
+    <view class="empty-desc">快去上传第一份资料吧</view>
+    <button class="btn-upload" bindtap="goUpload">快去上传吧</button>
+  </view>
+
+  <view class="list" wx:if="{{materials.length > 0}}">
+    <view class="item" wx:for="{{materials}}" wx:key="_id" bindtap="onMaterialTap" data-item="{{item}}">
+      <view class="hot-tag" wx:if="{{item.isHot}}">HOT</view>
+      <view class="item-head">
+        <view class="type-icon type-{{item.fileType}}">{{item.fileType === 'pdf' ? 'PDF' : (item.fileType === 'word' ? 'DOC' : (item.fileType === 'image' ? 'IMG' : 'FILE'))}}</view>
+        <view class="item-title">{{item.title}}</view>
+      </view>
+      <view class="item-meta">作者：{{item.authorDisplayName || '细无声'}} · 分类：{{item.categoryId}}</view>
+      <view class="item-sub-meta">
+        <view class="meta-chip">{{item.fileSizeText || '大小未知'}}</view>
+        <view class="meta-chip">{{item.createTimeText || '未知时间'}}</view>
+        <view class="meta-chip">下载 {{item.downloadCount || 0}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-more" wx:if="{{isLoading && materials.length > 0}}">加载更多...</view>
+</view>

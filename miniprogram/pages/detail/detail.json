@@ -1,0 +1,8 @@
+{
+  "usingComponents": {},
+  "navigationBarTextStyle": "white",
+  "navigationBarBackgroundColor": "#73d13d",
+  "navigationBarTitleText": "分类资料",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50
+}

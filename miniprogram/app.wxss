@@ -1,0 +1,144 @@
+/**app.wxss**/
+page {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 32rpx;
+  color: #333333;
+  background-color: #f6ffed;
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+/* 主色调 - 清新绿色系 */
+.primary-color {
+  color: #73d13d;
+}
+
+.primary-bg {
+  background-color: #73d13d;
+}
+
+/* 通用内边距 */
+.padding-lg {
+  padding: 32rpx;
+}
+
+.padding-md {
+  padding: 24rpx;
+}
+
+.padding-sm {
+  padding: 16rpx;
+}
+
+/* 文本样式 */
+.text-primary {
+  color: #73d13d;
+}
+
+.text-secondary {
+  color: #666666;
+}
+
+.text-danger {
+  color: #ff4d4f;
+}
+
+.text-success {
+  color: #52c41a;
+}
+
+/* 标题样式 */
+.title-lg {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #000000;
+}
+
+.title-md {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #000000;
+}
+
+.title-sm {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* 按钮样式 */
+.btn {
+  border-radius: 8rpx;
+  border: none;
+  cursor: pointer;
+  padding: 12rpx 24rpx;
+  font-size: 32rpx;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #73d13d;
+  color: white;
+}
+
+.btn-primary:active {
+  background-color: #52c41a;
+}
+
+.btn-secondary {
+  background-color: #f0f0f0;
+  color: #333333;
+}
+
+.btn-secondary:active {
+  background-color: #e0e0e0;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
+}
+
+.card:active {
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 分隔线 */
+.divider {
+  height: 1rpx;
+  background-color: #e8e8e8;
+  margin: 16rpx 0;
+}
+
+/* 弹性布局 */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+} 

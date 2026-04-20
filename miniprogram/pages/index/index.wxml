@@ -1,0 +1,106 @@
+<view class="container">
+  <!-- 顶部导航栏：管理员/学生双视野 -->
+  <view wx:if="{{isAdmin}}" class="navbar admin-navbar" bindlongpress="onAdminHeaderLongPress">
+    <view class="navbar-title">时雨学库 · 管理视野</view>
+    <view class="navbar-subtitle">全局运营状态与审核流转一览</view>
+    <view class="admin-badge" wx:if="{{pendingReviewCount > 0}}">待审核 {{pendingReviewCount}}</view>
+  </view>
+  <view wx:else class="navbar student-navbar">
+    <view class="navbar-title">时雨学库</view>
+    <view class="navbar-subtitle">你的极简学习资源中心</view>
+  </view>
+
+  <view class="top-actions">
+    <button class="btn-upload" bindtap="openUploadModal">上传资料</button>
+    <button class="btn-admin" wx:if="{{isAdmin && showAdminEntry}}" bindtap="goAdminPage">
+      进入后台
+      <text class="btn-dot" wx:if="{{pendingReviewCount > 0}}"></text>
+    </button>
+  </view>
+
+  <block wx:if="{{showUploadModal}}">
+    <view class="modal-mask"></view>
+    <view class="modal-dialog">
+      <view class="modal-title">{{isEditMode ? '编辑资料' : '发布新资料'}}</view>
+      <view class="modal-field">
+        <text>标题</text>
+        <input class="modal-input" value="{{uploadTitle}}" placeholder="请输入资料标题" bindinput="onUploadTitleInput" confirm-type="done" hold-keyboard="true" adjust-position="true" cursor-spacing="24" />
+      </view>
+      <view class="modal-field">
+        <text>分类</text>
+        <picker mode="selector" range="{{categories}}" range-key="name" value="{{uploadCategoryIndex}}" bindchange="onUploadCategoryChange">
+          <view class="picker-text">{{categories[uploadCategoryIndex] ? categories[uploadCategoryIndex].name : '请选择分类'}}</view>
+        </picker>
+      </view>
+      <view class="modal-field">
+        <text>署名</text>
+        <input class="modal-input" value="{{uploadNickname}}" placeholder="署名（选填，默认：细无声）" bindinput="onUploadNicknameInput" confirm-type="done" hold-keyboard="true" adjust-position="true" cursor-spacing="24" />
+      </view>
+      <view class="modal-field">
+        <button class="btn-file" bindtap="chooseUploadFile">选择文件</button>
+        <text class="file-name">{{uploadFileID ? (uploadFileID.startsWith('cloud://') ? '保留原文件' : '已选新文件') : '未选择文件'}}</text>
+      </view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="closeUploadModal">取消</button>
+        <button class="btn-confirm" bindtap="confirmUpload" disabled="{{uploadProcessing}}">{{uploadProcessing ? (isEditMode ? '编辑中...' : '上传中...') : (isEditMode ? '确认编辑' : '确认上传')}}</button>
+      </view>
+    </view>
+  </block>
+
+  <!-- 大搜索框 -->
+  <view class="hero-search">
+    <input class="search-input" type="text" placeholder="快速定位资料：课程名 / 关键词 / 文件名" bindinput="onSearchInput" bindconfirm="onSearch" value="{{searchKeyword}}" confirm-type="search" hold-keyboard="true" />
+  </view>
+
+  <!-- 分类金刚区（磨砂玻璃） -->
+  <view class="section glass-section">
+    <view class="section-title">分类浏览</view>
+    <view class="categories-grid">
+      <view class="category-card {{selectedCategory == '' ? 'active' : ''}}" bindtap="onCategoryTap" data-id="all">
+        <view class="category-icon">◌</view>
+        <view class="category-name">全部</view>
+      </view>
+      <view class="category-card {{selectedCategory == item._id ? 'active' : ''}}" wx:for="{{categories}}" wx:key="_id" bindtap="onCategoryTap" data-id="{{item._id}}">
+        <view class="category-icon">⌁</view>
+        <view class="category-name">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 精选推荐 -->
+  <view class="section">
+    <view class="section-title-with-btn">
+      <view class="section-title">精选推荐</view>
+      <view class="view-more" bindtap="onViewMore">更多 ></view>
+    </view>
+
+    <view class="skeleton-list" wx:if="{{isLoading}}">
+      <view class="skeleton-card" wx:for="{{skeletonRows}}" wx:key="*this">
+        <view class="sk-line sk-line-lg"></view>
+        <view class="sk-line sk-line-md"></view>
+        <view class="sk-line sk-line-sm"></view>
+      </view>
+    </view>
+
+    <view class="materials-list" wx:if="{{!isLoading && featuredList.length > 0}}">
+      <view class="material-card" wx:for="{{featuredList}}" wx:key="_id">
+        <view class="material-title">{{item.title}}</view>
+        <view class="material-author">分类: {{item.categoryId || '无'}} | 上传者: {{item.authorDisplayName || '细无声'}}</view>
+        <view class="material-meta">上传时间: {{item.createTime ? (item.createTime.toDateString ? item.createTime.toDateString() : item.createTime.toString()) : ''}}</view>
+        <view class="card-actions">
+          <button class="btn-download" bindtap="onDownload" data-item="{{item}}">下载</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!isLoading && featuredList.length === 0}}">暂无已审核资料</view>
+  </view>
+
+  <!-- 底部空白 -->
+  <view class="bottom-gap"></view>
+
+  <!-- AI 助手悬浮入口 -->
+  <view class="ai-fab" bindtap="navToAI">
+    <text class="ai-fab-text">AI</text>
+  </view>
+</view>

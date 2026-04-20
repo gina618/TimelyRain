@@ -1,0 +1,61 @@
+<view class="ai-page">
+	<view class="hero">
+		<view class="hero-title">小雨点在线</view>
+		<view class="hero-subtitle">懂湖大，也懂学习节奏，咱们一起冲。</view>
+	</view>
+
+	<scroll-view class="quick-scroll" scroll-x="true" enable-flex="true" show-scrollbar="false">
+		<view class="quick-list">
+			<view
+				class="quick-item"
+				wx:for="{{quickQuestions}}"
+				wx:key="id"
+				data-question="{{item.text}}"
+				bindtap="onQuickAskTap"
+			>
+				{{item.text}}
+			</view>
+		</view>
+	</scroll-view>
+
+	<scroll-view
+		class="chat-scroll"
+		scroll-y="true"
+		scroll-with-animation="true"
+		scroll-into-view="{{scrollIntoView}}"
+	>
+		<view class="chat-list">
+			<block wx:for="{{chatList}}" wx:key="id">
+				<view id="msg-{{index}}" class="msg-row {{item.role === 'user' ? 'row-user' : 'row-ai'}}">
+					<view class="bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-ai'}}">
+						<text wx:if="{{item.role === 'user'}}">{{item.content}}</text>
+						<rich-text wx:else nodes="{{item.content}}"></rich-text>
+					</view>
+				</view>
+			</block>
+
+			<view wx:if="{{isThinking}}" id="typing-bubble" class="msg-row row-ai">
+				<view class="bubble bubble-ai typing-bubble">
+					<text class="typing-text">{{loadingText}}</text>
+					<text class="typing-cursor">|</text>
+				</view>
+			</view>
+
+			<view id="chat-tail"></view>
+		</view>
+	</scroll-view>
+
+	<view class="input-bar">
+		<input
+			class="input"
+			placeholder="问问小雨点：材料力学怎么稳过？"
+			value="{{inputText}}"
+			bindinput="onInputChange"
+			bindconfirm="sendMessage"
+			confirm-type="send"
+			hold-keyboard="true"
+			cursor-spacing="24"
+		/>
+		<button class="send-btn" bindtap="sendMessage" disabled="{{isThinking}}">发送</button>
+	</view>
+</view>
