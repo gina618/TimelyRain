@@ -1,8 +1,13 @@
 <view class="container">
+  <!-- ========== UI 2.0 3D装饰元素 ========== -->
+  <!-- 个人中心专属装饰：悬浮球体 -->
+  <view class="deco-ball-profile-1 deco-ball blue"></view>
+  <view class="deco-ball-profile-2 deco-ball pink"></view>
+  
   <!-- 用户头部 -->
   <view class="profile-header">
     <view class="user-info">
-      <view class="avatar-wrap" bindtap="onAvatarTap">
+      <view class="avatar-box" bindtap="onAvatarTap">
         <view class="avatar">
           <image wx:if="{{avatarUrl}}" class="avatar-image" src="{{avatarUrl}}" mode="aspectFill"></image>
           <text wx:else>👤</text>
@@ -38,17 +43,17 @@
 
   <!-- 菜单项 -->
   <view class="menu-section">
-    <view class="menu-item" bindtap="onMenuTap" data-key="collected">
+    <view class="menu-item" bindtap="onMenuTap" data-key="collected" hover-class="btn-active">
       <view class="menu-icon">❤️</view>
       <view class="menu-text">我的收藏</view>
       <view class="menu-arrow">></view>
     </view>
-    <view class="menu-item" bindtap="onMenuTap" data-key="downloaded">
+    <view class="menu-item" bindtap="onMenuTap" data-key="downloaded" hover-class="btn-active">
       <view class="menu-icon">📥</view>
       <view class="menu-text">我的下载</view>
       <view class="menu-arrow">></view>
     </view>
-    <view class="menu-item" bindtap="navToMyUpload">
+    <view class="menu-item" bindtap="navToMyUpload" hover-class="btn-active">
       <view class="menu-icon">📤</view>
       <view class="menu-text">我的上传</view>
       <view class="menu-arrow">></view>
@@ -57,17 +62,17 @@
 
   <!-- 设置菜单 -->
   <view class="menu-section" style="margin-top: 32rpx;">
-    <view class="menu-item" bindtap="onMenuTap" data-key="settings">
+    <view class="menu-item" bindtap="onMenuTap" data-key="settings" hover-class="btn-active">
       <view class="menu-icon">⚙️</view>
       <view class="menu-text">设置</view>
       <view class="menu-arrow">></view>
     </view>
-    <view class="menu-item" bindtap="onMenuTap" data-key="about">
+    <view class="menu-item" bindtap="onMenuTap" data-key="about" hover-class="btn-active">
       <view class="menu-icon">ℹ️</view>
       <view class="menu-text">关于</view>
       <view class="menu-arrow">></view>
     </view>
-    <view class="menu-item" bindtap="onMenuTap" data-key="feedback">
+    <view class="menu-item" bindtap="onMenuTap" data-key="feedback" hover-class="btn-active">
       <view class="menu-icon">💬</view>
       <view class="menu-text">反馈</view>
       <view class="menu-arrow">></view>
@@ -81,7 +86,7 @@
       <view class="btn btn-secondary" bindtap="onClearCollected" wx:if="{{collectCount > 0}}" style="font-size: 24rpx; padding: 4rpx 12rpx;">清空</view>
     </view>
     <view wx:if="{{collectCount > 0}}">
-      <view class="list-item card" wx:for="{{collectedMaterials}}" wx:key="id" bindtap="onMaterialTap" data-id="{{item.id}}">
+      <view class="list-item card" wx:for="{{collectedMaterials}}" wx:key="id" bindtap="onMaterialTap" data-id="{{item.id}}" hover-class="btn-active">
         <view class="list-item-title">{{item.title}}</view>
         <view class="list-item-author">{{item.authorDisplayName || item.author || '细无声'}}</view>
       </view>
@@ -96,7 +101,7 @@
       <view class="btn btn-secondary" bindtap="onClearDownloaded" wx:if="{{downloadedMaterials.length > 0}}" style="font-size: 24rpx; padding: 4rpx 12rpx;">清空</view>
     </view>
     <view wx:if="{{downloadedMaterials.length > 0}}">
-      <view class="list-item card" wx:for="{{downloadedMaterials}}" wx:key="id" bindtap="onMaterialTap" data-id="{{item.id}}">
+      <view class="list-item card" wx:for="{{downloadedMaterials}}" wx:key="id" bindtap="onMaterialTap" data-id="{{item.id}}" hover-class="btn-active">
         <view class="list-item-title">{{item.title}}</view>
         <view class="list-item-author">{{item.authorDisplayName || item.author || '细无声'}}</view>
       </view>

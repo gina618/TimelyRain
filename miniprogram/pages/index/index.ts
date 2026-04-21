@@ -12,6 +12,9 @@ function getAuthorDisplayName(item: any, currentUserOpenid: string) {
   return String((item && item.nickname) || '').trim() || '细无声'
 }
 
+// 确保模块作用域
+export {}
+
 Page({
   data: {
     categories: [] as any[],
@@ -34,6 +37,28 @@ Page({
     editMaterialId: '',
     searchKeyword: '',
     skeletonRows: [1, 2, 3],
+    
+    /* 新UI所需数据字段 */
+    username: '学习者',
+    dateList: [
+      { id: '1', day: '21', week: '周一' },
+      { id: '2', day: '22', week: '周二' },
+      { id: '3', day: '23', week: '周三' },
+      { id: '4', day: '24', week: '周四' },
+      { id: '5', day: '25', week: '周五' },
+      { id: '6', day: '26', week: '周六' },
+      { id: '7', day: '27', week: '周日' }
+    ],
+    selectedDate: '1',
+    dailyTip: '今日推荐：完成至少30分钟深度学习，保持知识连贯性',
+    progress: 65,
+    taskList: [
+      { id: '1', name: '数据结构与算法', desc: '完成二叉树章节练习', color: 'var(--color-accent-blue)', completed: false },
+      { id: '2', name: '英语六级词汇', desc: '记忆50个新单词', color: 'var(--color-accent-purple)', completed: true },
+      { id: '3', name: '前端框架学习', desc: 'React Hooks实战', color: 'var(--color-accent-yellow)', completed: false },
+      { id: '4', name: '项目文档整理', desc: '完善项目README', color: 'var(--color-primary)', completed: false },
+      { id: '5', name: '周报总结', desc: '撰写本周学习总结', color: 'var(--color-accent-blue)', completed: true }
+    ]
   },
 
   async onLoad(options: { editId?: string }) {
@@ -466,14 +491,13 @@ Page({
         console.log('上传步骤1: 使用已存在云文件', { fileID })
       } else {
         console.log('上传步骤1: 开始云存储上传', { localPath, cloudPath })
-        let uploadRes: WechatMiniprogram.UploadFileSuccessCallbackResult
         try {
-          uploadRes = await wx.cloud.uploadFile({ filePath: localPath, cloudPath })
+          const uploadRes = await wx.cloud.uploadFile({ filePath: localPath, cloudPath }) as any
+          fileID = uploadRes && uploadRes.fileID ? String(uploadRes.fileID).trim() : ''
         } catch (err) {
           console.error('云存储上传失败', err)
           throw err
         }
-        fileID = uploadRes && (uploadRes as any).fileID ? String((uploadRes as any).fileID).trim() : ''
       }
 
       // 第二步：校验 fileID

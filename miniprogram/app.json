@@ -10,14 +10,14 @@
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#73d13d",
+    "navigationBarBackgroundColor": "#8B5CF6",
     "navigationBarTitleText": "时雨学库",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#f6ffed"
+    "backgroundColor": "#FFF5F9"
   },
   "tabBar": {
-    "color": "#7A7E83",
-    "selectedColor": "#73d13d",
+    "color": "#94A3B8",
+    "selectedColor": "#8B5CF6",
     "borderStyle": "black",
     "backgroundColor": "#ffffff",
     "list": [

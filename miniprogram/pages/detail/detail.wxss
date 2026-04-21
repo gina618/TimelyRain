@@ -1,237 +1,335 @@
 /**detail.wxss**/
+/* 时雨学库 UI 2.0 - 分类页面样式重构 */
+/* 设计系统：浅色粉紫主题、玻璃拟态材质、40rpx统一超大圆角 */
 
 .container {
-  background-color: var(--bg-light-green);
+  background: var(--bg-page);
   min-height: 100vh;
   padding: 0;
+  position: relative;
+  overflow: hidden;
 }
 
+/* ========== 3D装饰元素 - 分类页面专属 ========== */
+/* 分类页面不添加悬浮球体，保持简洁 */
+
+/* 顶部导航栏 - 透明玻璃态 */
 .header {
-  background: linear-gradient(135deg, var(--main-green) 0%, var(--success-green) 100%);
-  padding: 40rpx 32rpx;
-  color: white;
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  padding: var(--spacing-page-v) var(--spacing-page-h);
+  border-bottom: var(--border-width) solid var(--border-glass);
+  box-shadow: 0 4rpx 16rpx var(--shadow-card);
+  position: relative;
+  z-index: 1;
 }
 
 .title {
-  font-size: 40rpx;
-  font-weight: bold;
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  text-align: center;
 }
 
+/* 工具箱区域 */
 .toolbox {
-  background: #ffffff;
-  margin: -12rpx 24rpx 20rpx;
-  border-radius: 16rpx;
-  padding: 20rpx;
-  box-shadow: 0 6rpx 20rpx rgba(46, 125, 50, 0.08);
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  margin: var(--spacing-card) var(--spacing-page-h);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-inner);
+  border: var(--border-width) solid var(--border-glass);
+  box-shadow: 0 8rpx 32rpx var(--shadow-card);
+  position: relative;
+  z-index: 1;
 }
 
+/* 排序标签 */
 .sort-tabs {
   display: flex;
-  background: #f3f9ef;
-  border-radius: 999rpx;
+  background: rgba(139, 92, 246, 0.1);
+  border-radius: var(--radius-lg);
   padding: 6rpx;
-  margin-bottom: 14rpx;
+  margin-bottom: var(--spacing-sm);
 }
 
 .sort-tab {
   flex: 1;
   text-align: center;
-  font-size: 24rpx;
-  color: #5f6f5f;
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
   padding: 12rpx 0;
-  border-radius: 999rpx;
+  border-radius: var(--radius-lg);
+  transition: all 0.2s ease;
 }
 
 .sort-tab.active {
-  background: var(--main-green);
+  background: var(--gradient-primary);
   color: #ffffff;
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
+  box-shadow: 0 4rpx 12rpx var(--shadow-button);
 }
 
+.sort-tab:active {
+  transform: scale(0.96);
+}
+
+/* 筛选标签 - 薄荷青玻璃态样式 */
 .filter-row {
   display: flex;
-  gap: 10rpx;
-  margin-bottom: 14rpx;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  flex-wrap: wrap;
 }
 
 .filter-chip {
-  font-size: 22rpx;
-  padding: 8rpx 14rpx;
-  border-radius: 999rpx;
-  color: #688268;
-  background: #f4f8f0;
-  border: 1rpx solid #dbead3;
+  font-size: var(--font-size-tag);
+  padding: 12rpx 24rpx;
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  border: var(--border-width) solid var(--border-glass);
+  box-shadow: 0 4rpx 16rpx var(--shadow-card);
+  transition: all 0.2s ease;
 }
 
 .filter-chip.active {
-  background: #e8f8dd;
-  color: #389e0d;
-  border-color: #95de64;
+  background: rgba(45, 212, 191, 0.1);
+  color: var(--color-success);
+  border: var(--border-width) solid rgba(45, 212, 191, 0.2);
+  box-shadow: 0 4rpx 16rpx rgba(45, 212, 191, 0.2);
 }
 
+.filter-chip:active {
+  transform: scale(0.96);
+}
+
+/* 搜索区域 */
 .search-box {
   display: flex;
   align-items: center;
-  gap: 10rpx;
+  gap: var(--spacing-sm);
 }
 
 .search-input {
   flex: 1;
-  height: 64rpx;
-  background: #f7faf5;
-  border-radius: 12rpx;
-  padding: 0 18rpx;
-  font-size: 24rpx;
+  height: 88rpx;
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  border-radius: var(--radius-lg);
+  padding: 0 var(--spacing-inner);
+  font-size: var(--font-size-body);
+  color: var(--text-secondary);
+  border: var(--border-width) solid var(--border-glass);
+  box-shadow: 0 4rpx 16rpx var(--shadow-card);
 }
 
-.search-btn,
-.search-clear {
-  font-size: 24rpx;
-  padding: 10rpx 16rpx;
-  border-radius: 10rpx;
+.search-input::placeholder {
+  color: var(--text-tertiary);
 }
 
+/* 搜索按钮 - 薄荷青玻璃态按钮 */
 .search-btn {
+  font-size: var(--font-size-body);
+  padding: 0 var(--spacing-md);
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: var(--radius-lg);
   color: #ffffff;
-  background: #52c41a;
+  background: var(--color-success);
+  border: var(--border-width) solid rgba(45, 212, 191, 0.3);
+  box-shadow: 0 8rpx 24rpx rgba(45, 212, 191, 0.3);
+  transition: all 0.2s ease;
+  text-align: center;
+  min-width: 120rpx;
+}
+
+.search-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 4rpx 16rpx rgba(45, 212, 191, 0.4);
 }
 
 .search-clear {
-  color: #666666;
-  background: #f0f0f0;
+  font-size: var(--font-size-body);
+  padding: 0 var(--spacing-md);
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  border: var(--border-width) solid var(--border-glass);
+  box-shadow: 0 4rpx 16rpx var(--shadow-card);
+  transition: all 0.2s ease;
+  text-align: center;
+  min-width: 120rpx;
 }
 
+.search-clear:active {
+  transform: scale(0.96);
+}
+
+/* 加载和空状态 */
 .loading, .empty {
   text-align: center;
-  padding: 40rpx;
-  color: #999;
+  padding: 80rpx;
+  color: var(--text-tertiary);
+  position: relative;
+  z-index: 1;
 }
 
 .empty {
-  color: #aaa;
+  color: var(--text-tertiary);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14rpx;
+  gap: var(--spacing-sm);
 }
 
 .empty-illustration {
   font-size: 80rpx;
+  opacity: 0.5;
 }
 
 .empty-title {
-  font-size: 30rpx;
-  color: #4a5d4a;
-  font-weight: 600;
+  font-size: var(--font-size-h2);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-medium);
 }
 
 .empty-desc {
-  font-size: 24rpx;
-  color: #8a8a8a;
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
 }
 
 .btn-upload {
-  background: #1677ff;
+  margin-top: var(--spacing-sm);
+  background: var(--gradient-primary);
   color: #fff;
-  border: none;
-  padding: 12rpx 24rpx;
-  border-radius: 8rpx;
-  font-size: 28rpx;
+  border: var(--border-width) solid rgba(255, 255, 255, 0.3);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-body);
+  box-shadow: 0 8rpx 24rpx var(--shadow-button);
+  transition: all 0.2s ease;
 }
 
+.btn-upload:active {
+  transform: scale(0.96);
+  box-shadow: 0 4rpx 16rpx var(--shadow-active);
+}
+
+/* 列表区域 */
 .list {
-  padding: 0 24rpx;
+  padding: 0 var(--spacing-page-h);
+  position: relative;
+  z-index: 1;
 }
 
+/* 列表项 - 标准玻璃拟态样式 */
 .item {
-  background: white;
-  border-radius: 12rpx;
-  padding: 24rpx;
-  margin-bottom: 14rpx;
-  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.06);
-  transition: all 0.3s ease;
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-inner);
+  margin-bottom: var(--spacing-sm);
+  border: var(--border-width) solid var(--border-glass);
+  box-shadow: 0 8rpx 32rpx var(--shadow-card);
+  transition: all 0.2s ease;
   position: relative;
 }
 
 .item:active {
-  transform: translateY(-1rpx);
-  box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.1);
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx var(--shadow-active);
+  background: rgba(139, 92, 246, 0.05);
 }
 
 .hot-tag {
   position: absolute;
   top: 12rpx;
   right: 12rpx;
-  font-size: 20rpx;
+  font-size: var(--font-size-tag);
   color: #ffffff;
-  background: #ff4d4f;
+  background: #EF4444;
   padding: 4rpx 10rpx;
-  border-radius: 999rpx;
+  border-radius: var(--radius-lg);
+  font-weight: var(--font-weight-medium);
+  z-index: 2;
 }
 
 .item-head {
   display: flex;
   align-items: center;
-  gap: 12rpx;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
 }
 
 .type-icon {
   min-width: 72rpx;
   text-align: center;
-  font-size: 20rpx;
-  font-weight: 600;
-  border-radius: 8rpx;
+  font-size: var(--font-size-tag);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-sm);
   padding: 6rpx 8rpx;
-  color: #444;
-  background: #f4f4f4;
+  color: #ffffff;
+  background: var(--gradient-primary);
+  flex-shrink: 0;
 }
 
 .type-pdf {
-  color: #cf1322;
-  background: #fff1f0;
+  background: #EF4444;
 }
 
 .type-word {
-  color: #1d39c4;
-  background: #eff4ff;
+  background: #6366F1;
 }
 
 .type-image {
-  color: #389e0d;
-  background: #f6ffed;
+  background: var(--color-success);
 }
 
 .item-title {
-  font-size: 30rpx;
-  font-weight: 600;
-  color: #000;
-  margin-bottom: 8rpx;
-  line-height: 1.4;
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  line-height: var(--line-height-normal);
+  flex: 1;
+  word-break: break-word;
 }
 
 .item-meta {
-  margin-top: 10rpx;
-  font-size: 24rpx;
-  color: #666;
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
 }
 
 .item-sub-meta {
-  margin-top: 12rpx;
   display: flex;
-  gap: 10rpx;
+  gap: var(--spacing-sm);
   flex-wrap: wrap;
 }
 
 .meta-chip {
-  font-size: 20rpx;
-  color: #7a7a7a;
-  background: #f6f6f6;
-  border-radius: 999rpx;
+  font-size: var(--font-size-tag);
+  color: var(--text-tertiary);
+  background: rgba(139, 92, 246, 0.1);
+  border-radius: var(--radius-lg);
   padding: 6rpx 12rpx;
+  border: var(--border-width) solid rgba(139, 92, 246, 0.1);
 }
 
 .loading-more {
   text-align: center;
-  padding: 20rpx;
-  color: #999;
+  padding: var(--spacing-lg);
+  color: var(--text-tertiary);
+  position: relative;
+  z-index: 1;
 }

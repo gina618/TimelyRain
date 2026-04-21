@@ -49,4 +49,7 @@
   </view>
 
   <view class="loading-more" wx:if="{{isLoading && materials.length > 0}}">加载更多...</view>
+  
+  <!-- AI助手悬浮按钮 -->
+  <ai-float-button />
 </view>

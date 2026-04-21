@@ -1,30 +1,76 @@
 /**app.wxss**/
 
-/* ========== CSS 色彩变量定义 ========== */
+/* ========== 时雨学库 UI 2.0 · 玻璃拟态视觉DNA ========== */
+/* 设计系统：浅色粉紫主题、玻璃拟态材质、40rpx统一超大圆角、薄荷青功能点缀 */
 page {
-  --main-green: #73d13d;       /* 主色调 - 清新绿色 */
-  --success-green: #52c41a;    /* 成功色 - 深绿色 */
-  --error-red: #ff4d4f;        /* 错误色 - 红色 */
-  --error-light-red: #ff7875;  /* 浅红色 */
-  --text-dark: #333333;        /* 文本色 - 深灰色 */
-  --text-secondary: #666666;   /* 次要文本色 */
-  --text-light: #000000;       /* 浅色文本 */
-  --bg-light-green: #f6ffed;   /* 背景色 - 浅绿色 */
-  --bg-white: #ffffff;         /* 背景色 - 白色 */
-  --bg-gray: #f0f0f0;          /* 背景色 - 灰色 */
-  --bg-gray-dark: #e0e0e0;     /* 背景色 - 深灰色 */
-  --border-light: #e8e8e8;     /* 边框色 - 浅灰色 */
-  --border-dark: #d9d9d9;      /* 边框色 - 深灰色 */
-  --tab-color: #7A7E83;        /* 标签栏颜色 */
+  /* ===== 2.1 全局背景色 ===== */
+  --bg-page: linear-gradient(135deg, #FFF5F9 0%, #F5F0FF 100%);
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --bg-mask: rgba(245, 240, 255, 0.8);
   
-  margin: 0;
+  /* ===== 2.2 品牌与功能色 ===== */
+  --gradient-primary: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+  --color-success: #2DD4BF;
+  --color-warning: #F97316;
+  --color-error: #EF4444;
+  --color-social: #EC4899;
+  
+  /* ===== 2.3 文字色阶 ===== */
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-tertiary: #94A3B8;
+  --text-disabled: #CBD5E1;
+  
+  /* ===== 2.4 边框与阴影色 ===== */
+  --border-glass: rgba(255, 255, 255, 0.9);
+  --shadow-card: rgba(139, 92, 246, 0.1);
+  --shadow-button: rgba(139, 92, 246, 0.3);
+  --shadow-active: rgba(139, 92, 246, 0.15);
+  
+  /* ===== 3.1 玻璃拟态核心参数 ===== */
+  --blur-card: 20rpx;
+  --blur-bg: 40rpx;
+  --radius-xl: 48rpx;
+  --radius-lg: 40rpx;
+  --radius-md: 24rpx;
+  --radius-sm: 16rpx;
+  --radius-circle: 50%;
+  --border-width: 2rpx;
+  
+  /* ===== 4.1 全局间距体系 ===== */
+  --spacing-page-h: 32rpx;
+  --spacing-page-v: 24rpx;
+  --spacing-card: 24rpx;
+  --spacing-inner: 32rpx;
+  --spacing-icon-text: 12rpx;
+  --spacing-2xl: 80rpx;
+  --spacing-xl: 64rpx;
+  --spacing-lg: 48rpx;
+  --spacing-md: 32rpx;
+  --spacing-sm: 24rpx;
+  --spacing-xs: 16rpx;
+  --spacing-2xs: 8rpx;
+  
+  /* ===== 4.2 字体大小规范 ===== */
+  --font-size-h1: 36rpx;
+  --font-size-h2: 32rpx;
+  --font-size-body: 28rpx;
+  --font-size-caption: 24rpx;
+  --font-size-tag: 20rpx;
+  --font-weight-bold: 700;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --line-height-normal: 1.5;
+  
+  /* ===== 全局初始化 ===== */
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 32rpx;
-  color: var(--text-dark);
-  background-color: var(--bg-light-green);
+  margin: 0;
 }
 
+/* 保留部分原有组件样式，但使用新变量 */
 .container {
   height: 100%;
   display: flex;
@@ -32,130 +78,279 @@ page {
   padding: 0;
 }
 
-/* 主色调 - 清新绿色系 */
-.primary-color {
-  color: var(--main-green);
+/* 交互反馈 - 所有可点击元素 */
+.clickable {
+  transition: all 0.3s ease;
 }
 
-.primary-bg {
-  background-color: var(--main-green);
+.clickable:active {
+  transform: scale(0.98);
+  opacity: 0.9;
 }
 
-/* 通用内边距 */
-.padding-lg {
-  padding: 32rpx;
+/* ========== 5.1 玻璃拟态标准卡片 ========== */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  border: var(--border-width) solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8rpx 32rpx var(--shadow-card);
 }
 
-.padding-md {
-  padding: 24rpx;
+/* 毛玻璃效果 */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  border-radius: var(--radius-lg);
 }
 
-.padding-sm {
-  padding: 16rpx;
+/* ========== 5.1 按钮组件 ========== */
+/* 主按钮 */
+.btn-primary {
+  background: var(--gradient-primary);
+  color: #ffffff;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8rpx 24rpx var(--shadow-button);
+  text-align: center;
+  border: none;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--spacing-inner);
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  border: var(--border-width) solid var(--border-glass);
+  color: var(--text-secondary);
+  font-size: var(--font-size-body);
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8rpx 32rpx var(--shadow-card);
+  text-align: center;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--spacing-inner);
+}
+
+/* 薄荷青功能按钮 */
+.btn-success {
+  background: var(--color-success);
+  color: #ffffff;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8rpx 24rpx rgba(45, 212, 191, 0.3);
+  text-align: center;
+  border: none;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--spacing-inner);
+}
+
+/* 基础按钮样式 */
+.btn {
+  border-radius: var(--radius-lg);
+  border: none;
+  padding: 0 var(--spacing-inner);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  line-height: 88rpx;
+}
+
+/* ========== 5.2 输入框组件 ========== */
+.input-primary {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  border: var(--border-width) solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 0 var(--spacing-inner);
+  height: 88rpx;
+  font-size: var(--font-size-body);
+  color: var(--text-secondary);
+  box-shadow: 0 8rpx 32rpx var(--shadow-card);
+}
+.input-primary::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* ========== 5.3 标签组件 ========== */
+/* 选中态标签 */
+.tag-active {
+  background: var(--gradient-primary);
+  color: #ffffff;
+  font-size: var(--font-size-tag);
+  padding: 12rpx 24rpx;
+  border-radius: var(--radius-lg);
+}
+
+/* 未选中态标签 */
+.tag-default {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  border: var(--border-width) solid var(--border-glass);
+  color: var(--text-secondary);
+  font-size: var(--font-size-tag);
+  padding: 12rpx 24rpx;
+  border-radius: var(--radius-lg);
+}
+
+/* 薄荷青标签 */
+.tag-success {
+  background: rgba(45, 212, 191, 0.1);
+  color: var(--color-success);
+  font-size: var(--font-size-tag);
+  padding: 12rpx 24rpx;
+  border-radius: var(--radius-lg);
+  border: var(--border-width) solid rgba(45, 212, 191, 0.2);
+}
+
+/* 卡片基础样式 */
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--blur-card));
+  border: var(--border-width) solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8rpx 32rpx var(--shadow-card);
+  transition: all 0.2s ease;
+}
+
+.card:active {
+  transform: scale(0.96);
+}
+
+/* ========== 7.1 点击反馈（所有可交互元素必加） ========== */
+:active {
+  transform: scale(0.96);
+  transition: all 0.2s ease;
 }
 
 /* 文本样式 */
 .text-primary {
-  color: var(--main-green);
+  color: var(--text-primary);
 }
 
 .text-secondary {
   color: var(--text-secondary);
 }
 
-.text-danger {
-  color: var(--error-red);
+.text-tertiary {
+  color: var(--text-tertiary);
 }
 
-.text-success {
-  color: var(--success-green);
+.text-disabled {
+  color: var(--text-disabled);
 }
 
 /* 标题样式 */
-.title-lg {
-  font-size: 36rpx;
-  font-weight: bold;
-  color: var(--text-light);
+.title-h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
 }
 
-.title-md {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: var(--text-light);
+.title-h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
 }
 
-.title-sm {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: var(--text-dark);
+/* ========== 6.1 3D装饰元素规范 ========== */
+/* 基础悬浮球样式 */
+.deco-ball {
+  position: absolute;
+  border-radius: var(--radius-circle);
+  animation: float 3s ease-in-out infinite;
+  z-index: 0;
+}
+/* 蓝色球体 */
+.deco-ball.blue {
+  background: radial-gradient(circle at 30% 30%, #6366F1 0%, #8B5CF6 100%);
+  opacity: 0.6;
+}
+/* 紫色球体 */
+.deco-ball.purple {
+  background: radial-gradient(circle at 30% 30%, #8B5CF6 0%, #EC4899 100%);
+  opacity: 0.5;
+}
+/* 粉色球体 */
+.deco-ball.pink {
+  background: radial-gradient(circle at 30% 30%, #EC4899 0%, #F472B6 100%);
+  opacity: 0.4;
+}
+/* 浮动动画 */
+@keyframes float {
+  0% { transform: translateY(0rpx); }
+  50% { transform: translateY(-20rpx); }
+  100% { transform: translateY(0rpx); }
 }
 
-/* 按钮样式 */
-.btn {
-  border-radius: 8rpx;
-  border: none;
-  cursor: pointer;
-  padding: 12rpx 24rpx;
-  font-size: 32rpx;
-  transition: all 0.3s ease;
+/* 渐变缎带 */
+.deco-ribbon {
+  position: absolute;
+  width: 100%;
+  height: 120rpx;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 50%, rgba(236, 72, 153, 0.1) 100%);
+  filter: blur(40rpx);
+  animation: flow 8s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes flow {
+  0% { transform: translateX(-10%); }
+  100% { transform: translateX(10%); }
 }
 
-.btn-primary {
-  background-color: var(--main-green);
-  color: white;
-}
-
-.btn-primary:active {
-  background-color: var(--success-green);
-}
-
-.btn-secondary {
-  background-color: var(--bg-gray);
-  color: var(--text-dark);
-}
-
-.btn-secondary:active {
-  background-color: var(--bg-gray-dark);
-}
-
-/* 卡片样式 */
-.card {
-  background-color: white;
-  border-radius: 12rpx;
-  padding: 24rpx;
-  margin-bottom: 16rpx;
-  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
-}
-
-.card:active {
-  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.1);
-}
-
-/* 分隔线 */
-.divider {
-  height: 1rpx;
-  background-color: var(--border-light);
-  margin: 16rpx 0;
-}
-
-/* 弹性布局 */
-.flex {
+/* ========== 7.4 加载动效 ========== */
+.loading-dots {
   display: flex;
-}
-
-.flex-center {
-  display: flex;
+  align-items: center;
   justify-content: center;
-  align-items: center;
+  gap: 12rpx;
+}
+.loading-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: var(--radius-circle);
+  background: rgba(139, 92, 246, 0.6);
+  animation: loading-pulse 1s ease-in-out infinite;
+}
+.loading-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loading-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes loading-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; }
 }
 
-.flex-between {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.btn-active {
+  transform: scale(0.98);
+  opacity: 0.8;
 }
-
-.flex-col {
-  display: flex;
-  flex-direction: column;
-} 
