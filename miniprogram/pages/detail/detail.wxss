@@ -1,335 +1,238 @@
 /**detail.wxss**/
-/* 时雨学库 UI 2.0 - 分类页面样式重构 */
-/* 设计系统：浅色粉紫主题、玻璃拟态材质、40rpx统一超大圆角 */
+/* 时雨学库 UI 2.0 - 分类页面样式 最终执行版 */
+/* 设计系统：功能去伪存真，视觉统一落地 */
 
-.container {
-  background: var(--bg-page);
+.page-container {
+  background: var(--bg-primary);
   min-height: 100vh;
-  padding: 0;
+  padding: var(--padding-page);
+  padding-bottom: 120rpx; /* 底部导航栏避让 */
   position: relative;
-  overflow: hidden;
 }
 
-/* ========== 3D装饰元素 - 分类页面专属 ========== */
-/* 分类页面不添加悬浮球体，保持简洁 */
-
-/* 顶部导航栏 - 透明玻璃态 */
-.header {
-  background: var(--bg-card);
-  backdrop-filter: blur(var(--blur-card));
-  -webkit-backdrop-filter: blur(var(--blur-card));
-  padding: var(--spacing-page-v) var(--spacing-page-h);
-  border-bottom: var(--border-width) solid var(--border-glass);
-  box-shadow: 0 4rpx 16rpx var(--shadow-card);
-  position: relative;
-  z-index: 1;
+/* 顶部导航栏 */
+.nav-bar {
+  margin-bottom: var(--gap-card);
+  padding: 32rpx var(--padding-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-glass);
+  backdrop-filter: blur(var(--blur-level));
+  -webkit-backdrop-filter: blur(var(--blur-level));
+  border: var(--border-glass);
+  border-radius: var(--radius-primary);
+  box-shadow: var(--shadow-card);
+}
+.nav-title {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-title);
 }
 
-.title {
-  font-size: var(--font-size-h1);
-  font-weight: var(--font-weight-medium);
-  color: var(--text-primary);
-  text-align: center;
+/* 筛选区 */
+.filter-wrapper {
+  padding: var(--padding-card);
+  margin-bottom: var(--gap-card);
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  background: var(--bg-glass);
+  backdrop-filter: blur(var(--blur-level));
+  -webkit-backdrop-filter: blur(var(--blur-level));
+  border: var(--border-glass);
+  border-radius: var(--radius-primary);
+  box-shadow: var(--shadow-card);
 }
-
-/* 工具箱区域 */
-.toolbox {
-  background: var(--bg-card);
-  backdrop-filter: blur(var(--blur-card));
-  -webkit-backdrop-filter: blur(var(--blur-card));
-  margin: var(--spacing-card) var(--spacing-page-h);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-inner);
-  border: var(--border-width) solid var(--border-glass);
-  box-shadow: 0 8rpx 32rpx var(--shadow-card);
-  position: relative;
-  z-index: 1;
-}
-
-/* 排序标签 */
 .sort-tabs {
   display: flex;
-  background: rgba(139, 92, 246, 0.1);
-  border-radius: var(--radius-lg);
-  padding: 6rpx;
-  margin-bottom: var(--spacing-sm);
+  background: var(--bg-glass-light);
+  border-radius: var(--radius-primary);
+  padding: 8rpx;
 }
-
 .sort-tab {
   flex: 1;
   text-align: center;
-  font-size: var(--font-size-caption);
-  color: var(--text-secondary);
-  padding: 12rpx 0;
-  border-radius: var(--radius-lg);
+  padding: 16rpx 0;
+  font-size: var(--font-size-body);
+  color: var(--text-body);
+  border-radius: var(--radius-primary);
   transition: all 0.2s ease;
 }
-
 .sort-tab.active {
-  background: var(--gradient-primary);
-  color: #ffffff;
-  font-weight: var(--font-weight-medium);
-  box-shadow: 0 4rpx 12rpx var(--shadow-button);
+  background: var(--bg-glass);
+  color: var(--primary-color);
+  font-weight: var(--font-weight-bold);
+  box-shadow: var(--shadow-card);
 }
-
-.sort-tab:active {
-  transform: scale(0.96);
-}
-
-/* 筛选标签 - 薄荷青玻璃态样式 */
-.filter-row {
+.type-tabs {
   display: flex;
-  gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-sm);
+  gap: 16rpx;
   flex-wrap: wrap;
 }
-
-.filter-chip {
-  font-size: var(--font-size-tag);
+.type-tag {
   padding: 12rpx 24rpx;
-  border-radius: var(--radius-lg);
-  color: var(--text-secondary);
-  background: var(--bg-card);
-  backdrop-filter: blur(var(--blur-card));
-  -webkit-backdrop-filter: blur(var(--blur-card));
-  border: var(--border-width) solid var(--border-glass);
-  box-shadow: 0 4rpx 16rpx var(--shadow-card);
+  background: var(--bg-glass-light);
+  border-radius: var(--radius-primary);
+  font-size: var(--font-size-aux);
+  color: var(--text-body);
+  border: var(--border-glass);
   transition: all 0.2s ease;
 }
-
-.filter-chip.active {
-  background: rgba(45, 212, 191, 0.1);
-  color: var(--color-success);
-  border: var(--border-width) solid rgba(45, 212, 191, 0.2);
-  box-shadow: 0 4rpx 16rpx rgba(45, 212, 191, 0.2);
+.type-tag.active {
+  background: var(--success-color);
+  color: var(--text-white);
+  border-color: var(--success-color);
 }
-
-.filter-chip:active {
-  transform: scale(0.96);
+.category-search {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
 }
-
-/* 搜索区域 */
-.search-box {
+.category-search .search-input {
+  flex: 1;
+  height: 72rpx;
+  background: var(--bg-glass);
+  backdrop-filter: blur(var(--blur-level));
+  -webkit-backdrop-filter: blur(var(--blur-level));
+  border: var(--border-glass);
+  border-radius: var(--radius-primary);
+  padding: 0 24rpx;
+  font-size: var(--font-size-body);
+  color: var(--text-body);
+  box-sizing: border-box;
+}
+.search-btn {
+  height: 72rpx;
+  padding: 0 32rpx;
+  background: var(--success-color);
+  color: var(--text-white);
+  border-radius: var(--radius-primary);
+  font-size: var(--font-size-body);
+  box-shadow: var(--shadow-success);
+  border: none;
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
-}
-
-.search-input {
-  flex: 1;
-  height: 88rpx;
-  background: var(--bg-card);
-  backdrop-filter: blur(var(--blur-card));
-  -webkit-backdrop-filter: blur(var(--blur-card));
-  border-radius: var(--radius-lg);
-  padding: 0 var(--spacing-inner);
-  font-size: var(--font-size-body);
-  color: var(--text-secondary);
-  border: var(--border-width) solid var(--border-glass);
-  box-shadow: 0 4rpx 16rpx var(--shadow-card);
-}
-
-.search-input::placeholder {
-  color: var(--text-tertiary);
-}
-
-/* 搜索按钮 - 薄荷青玻璃态按钮 */
-.search-btn {
-  font-size: var(--font-size-body);
-  padding: 0 var(--spacing-md);
-  height: 88rpx;
-  line-height: 88rpx;
-  border-radius: var(--radius-lg);
-  color: #ffffff;
-  background: var(--color-success);
-  border: var(--border-width) solid rgba(45, 212, 191, 0.3);
-  box-shadow: 0 8rpx 24rpx rgba(45, 212, 191, 0.3);
+  justify-content: center;
   transition: all 0.2s ease;
-  text-align: center;
-  min-width: 120rpx;
 }
-
-.search-btn:active {
-  transform: scale(0.96);
-  box-shadow: 0 4rpx 16rpx rgba(45, 212, 191, 0.4);
-}
-
 .search-clear {
+  padding: 0 24rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-aux);
   font-size: var(--font-size-body);
-  padding: 0 var(--spacing-md);
-  height: 88rpx;
-  line-height: 88rpx;
-  border-radius: var(--radius-lg);
-  color: var(--text-secondary);
-  background: var(--bg-card);
-  backdrop-filter: blur(var(--blur-card));
-  -webkit-backdrop-filter: blur(var(--blur-card));
-  border: var(--border-width) solid var(--border-glass);
-  box-shadow: 0 4rpx 16rpx var(--shadow-card);
-  transition: all 0.2s ease;
-  text-align: center;
-  min-width: 120rpx;
+}
+.input-placeholder {
+  color: var(--text-aux);
 }
 
-.search-clear:active {
-  transform: scale(0.96);
+/* 资料列表 - 复用首页样式 */
+.file-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-card);
 }
-
-/* 加载和空状态 */
-.loading, .empty {
-  text-align: center;
-  padding: 80rpx;
-  color: var(--text-tertiary);
+.file-item {
+  padding: var(--padding-card);
+  display: flex;
+  gap: 24rpx;
+  background: var(--bg-glass);
+  backdrop-filter: blur(var(--blur-level));
+  -webkit-backdrop-filter: blur(var(--blur-level));
+  border: var(--border-glass);
+  border-radius: var(--radius-primary);
+  box-shadow: var(--shadow-card);
   position: relative;
-  z-index: 1;
+}
+.file-tag {
+  width: 80rpx;
+  height: 40rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-aux);
+  color: var(--text-white);
+  flex-shrink: 0;
+}
+.file-tag.PDF { background: #EF4444; }
+.file-tag.DOC { background: #3B82F6; }
+.file-tag.PIC { background: #8B5CF6; }
+.file-tag.WORD { background: #2DD4BF; }
+.file-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.file-name {
+  font-size: var(--font-size-body);
+  color: var(--text-title);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.4;
+}
+.file-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.meta-text {
+  font-size: var(--font-size-aux);
+  color: var(--text-aux);
+}
+.hot-tag {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  padding: 4rpx 12rpx;
+  background: #F97316;
+  color: white;
+  font-size: 20rpx;
+  border-radius: var(--radius-primary);
 }
 
+/* 空状态 */
 .empty {
-  color: var(--text-tertiary);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-sm);
+  padding: 80rpx 0;
 }
-
 .empty-illustration {
-  font-size: 80rpx;
-  opacity: 0.5;
+  font-size: 120rpx;
+  margin-bottom: 24rpx;
 }
-
 .empty-title {
-  font-size: var(--font-size-h2);
-  color: var(--text-primary);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-subtitle);
+  color: var(--text-title);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 12rpx;
 }
-
 .empty-desc {
-  font-size: var(--font-size-caption);
-  color: var(--text-secondary);
-}
-
-.btn-upload {
-  margin-top: var(--spacing-sm);
-  background: var(--gradient-primary);
-  color: #fff;
-  border: var(--border-width) solid rgba(255, 255, 255, 0.3);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-lg);
   font-size: var(--font-size-body);
-  box-shadow: 0 8rpx 24rpx var(--shadow-button);
-  transition: all 0.2s ease;
+  color: var(--text-aux);
+  margin-bottom: 32rpx;
+}
+.btn-upload {
+  background: var(--primary-gradient);
+  color: var(--text-white);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: var(--radius-primary);
+  box-shadow: var(--shadow-btn);
+  padding: 0 48rpx;
+  border: none;
 }
 
-.btn-upload:active {
-  transform: scale(0.96);
-  box-shadow: 0 4rpx 16rpx var(--shadow-active);
-}
-
-/* 列表区域 */
-.list {
-  padding: 0 var(--spacing-page-h);
-  position: relative;
-  z-index: 1;
-}
-
-/* 列表项 - 标准玻璃拟态样式 */
-.item {
-  background: var(--bg-card);
-  backdrop-filter: blur(var(--blur-card));
-  -webkit-backdrop-filter: blur(var(--blur-card));
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-inner);
-  margin-bottom: var(--spacing-sm);
-  border: var(--border-width) solid var(--border-glass);
-  box-shadow: 0 8rpx 32rpx var(--shadow-card);
-  transition: all 0.2s ease;
-  position: relative;
-}
-
-.item:active {
-  transform: scale(0.98);
-  box-shadow: 0 4rpx 16rpx var(--shadow-active);
-  background: rgba(139, 92, 246, 0.05);
-}
-
-.hot-tag {
-  position: absolute;
-  top: 12rpx;
-  right: 12rpx;
-  font-size: var(--font-size-tag);
-  color: #ffffff;
-  background: #EF4444;
-  padding: 4rpx 10rpx;
-  border-radius: var(--radius-lg);
-  font-weight: var(--font-weight-medium);
-  z-index: 2;
-}
-
-.item-head {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-sm);
-}
-
-.type-icon {
-  min-width: 72rpx;
+/* 加载状态 */
+.loading, .loading-more {
   text-align: center;
-  font-size: var(--font-size-tag);
-  font-weight: var(--font-weight-medium);
-  border-radius: var(--radius-sm);
-  padding: 6rpx 8rpx;
-  color: #ffffff;
-  background: var(--gradient-primary);
-  flex-shrink: 0;
-}
-
-.type-pdf {
-  background: #EF4444;
-}
-
-.type-word {
-  background: #6366F1;
-}
-
-.type-image {
-  background: var(--color-success);
-}
-
-.item-title {
-  font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-medium);
-  color: var(--text-primary);
-  line-height: var(--line-height-normal);
-  flex: 1;
-  word-break: break-word;
-}
-
-.item-meta {
-  font-size: var(--font-size-caption);
-  color: var(--text-secondary);
-  margin-bottom: var(--spacing-sm);
-}
-
-.item-sub-meta {
-  display: flex;
-  gap: var(--spacing-sm);
-  flex-wrap: wrap;
-}
-
-.meta-chip {
-  font-size: var(--font-size-tag);
-  color: var(--text-tertiary);
-  background: rgba(139, 92, 246, 0.1);
-  border-radius: var(--radius-lg);
-  padding: 6rpx 12rpx;
-  border: var(--border-width) solid rgba(139, 92, 246, 0.1);
-}
-
-.loading-more {
-  text-align: center;
-  padding: var(--spacing-lg);
-  color: var(--text-tertiary);
-  position: relative;
-  z-index: 1;
+  padding: 32rpx 0;
+  color: var(--text-aux);
+  font-size: var(--font-size-body);
 }

@@ -1,5 +1,7 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "ai-float-button": "/components/ai-float-button/ai-float-button"
+  },
   "navigationBarTextStyle": "black",
   "navigationBarBackgroundColor": "#ffffff",
   "navigationBarTitleText": "个人中心"

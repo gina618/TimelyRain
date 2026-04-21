@@ -1,20 +1,26 @@
-<!-- AI助手悬浮按钮组件 -->
-<view class="ai-float-container" style="left: {{position.x}}rpx; top: {{position.y}}rpx; z-index: 9999;">
-  <!-- 展开状态 -->
-  <view class="ai-expanded" wx:if="{{isExpanded}}">
-    <view class="ai-entry-card" bindtap="onAiEntryTap">
-      <view class="ai-entry-icon">💧</view>
-      <view class="ai-entry-text">小雨点智能伴学</view>
+<!-- AI助手悬浮按钮组件 - 时雨学库UI2.0 -->
+<movable-area class="ai-float-area">
+  <movable-view 
+    class="ai-float-button {{isExpanded ? 'expanded' : 'collapsed'}}"
+    direction="all"
+    x="{{position.x}}"
+    y="{{position.y}}"
+    damping="20"
+    friction="1"
+    bindtouchend="onTouchEnd"
+    catchtap="onButtonTap"
+    out-of-bounds="{{false}}"
+  >
+    <view class="ai-button-content">
+      <!-- 展开状态 -->
+      <view class="ai-expanded-content" wx:if="{{isExpanded}}">
+        <view class="ai-icon">💧</view>
+        <text class="ai-text">小雨点智能伴学</text>
+      </view>
+      <!-- 收起状态 -->
+      <view class="ai-collapsed-content" wx:else>
+        <view class="ai-icon">💧</view>
+      </view>
     </view>
-    <view class="ai-main-button" bindtap="toggleExpanded" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd">
-      <view class="ai-button-icon">×</view>
-    </view>
-  </view>
-  
-  <!-- 收起状态 -->
-  <view class="ai-collapsed" wx:else>
-    <view class="ai-main-button" bindtap="toggleExpanded" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd">
-      <view class="ai-button-icon">💧</view>
-    </view>
-  </view>
-</view>
+  </movable-view>
+</movable-area>

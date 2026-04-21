@@ -1,0 +1,14 @@
+<!-- 自定义底部导航栏 - 时雨学库UI2.0 -->
+<view class="custom-tab-bar">
+  <view 
+    class="tab-item {{selected === index ? 'active' : ''}}"
+    wx:for="{{list}}"
+    wx:key="index"
+    bindtap="switchTab"
+    data-path="{{item.pagePath}}"
+    data-index="{{index}}"
+  >
+    <view class="tab-icon">{{item.icon}}</view>
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

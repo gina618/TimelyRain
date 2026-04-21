@@ -1,101 +1,42 @@
-<view class="container">
-  <!-- ========== UI 2.0 3D装饰元素 ========== -->
-  <!-- 首页专属装饰：悬浮球体 + 渐变缎带 -->
-  <view class="deco-ribbon-top deco-ribbon"></view>
-  <view class="deco-ball-home-1 deco-ball blue"></view>
-  <view class="deco-ball-home-2 deco-ball purple"></view>
-  <view class="deco-ball-home-3 deco-ball pink"></view>
-  
-  <!-- 板块1：顶部问候区（高度200rpx） -->
-  <view class="greeting-section">
-    <view class="greeting-left">
-      <view class="greeting-title">Hey, {{username}}!</view>
-      <scroll-view class="date-scroll" scroll-x="true">
-        <view class="date-list">
-          <view class="date-item {{selectedDate === date.id ? 'active' : ''}}" 
-                wx:for="{{dateList}}" 
-                wx:key="id"
-                bindtap="onDateTap"
-                data-id="{{item.id}}">
-            <view class="date-day">{{item.day}}</view>
-            <view class="date-week">{{item.week}}</view>
-          </view>
-        </view>
-      </scroll-view>
-    </view>
-    <view class="greeting-right">
-      <view class="avatar"></view>
+<view class="page-container">
+  <!-- 背景装饰元素（可选） -->
+  <view class="deco-wrapper">
+    <view class="deco-ball blue" style="top: 100rpx; right: 40rpx; width: 80rpx; height: 80rpx;"></view>
+    <view class="deco-ball purple" style="top: 200rpx; left: 30rpx; width: 60rpx; height: 60rpx;"></view>
+  </view>
+
+  <!-- 顶部搜索区 -->
+  <view class="search-wrapper">
+    <input class="search-input" placeholder="搜索学习资料" placeholder-class="input-placeholder" bindinput="onSearchInput" />
+  </view>
+
+  <!-- 分类金刚区（保留原有wx:for逻辑） -->
+  <view class="category-wrapper">
+    <view class="category-item glass-card" wx:for="{{categories}}" wx:key="_id" data-id="{{item._id}}" bindtap="onCategoryTap">
+      <view class="category-icon">{{item.icon || '📁'}}</view>
+      <text class="category-name">{{item.name}}</text>
     </view>
   </view>
 
-  <!-- 板块2：IP提示区（高度160rpx） -->
-  <view class="ip-section clickable" bindtap="onIpTap">
-    <view class="ip-card glass">
-      <view class="ip-avatar"></view>
-      <view class="ip-bubble">
-        <text class="ip-text">{{dailyTip}}</text>
+  <!-- 资料预览流（保留原有wx:for逻辑） -->
+  <view class="file-list-wrapper" wx:if="{{!isLoading}}">
+    <view class="file-item glass-card" wx:for="{{materials}}" wx:key="_id" data-id="{{item._id}}" bindtap="onMaterialTap">
+      <view class="file-tag {{item.fileType}}">{{item.fileType === 'pdf' ? 'PDF' : (item.fileType === 'word' ? 'DOC' : (item.fileType === 'image' ? 'PIC' : 'FILE'))}}</view>
+      <view class="file-info">
+        <text class="file-name">{{item.title}}</text>
+        <view class="file-meta">
+          <text class="meta-text">作者：{{item.authorDisplayName}}</text>
+          <text class="meta-text">分类：{{item.categoryId}}</text>
+          <text class="meta-text">{{item.createTimeText}}</text>
+          <text class="meta-text">下载 {{item.downloadCount}}</text>
+        </view>
       </view>
     </view>
   </view>
 
-  <!-- 板块3：学习进度区（高度120rpx） -->
-  <view class="progress-section">
-    <view class="progress-card glass">
-      <view class="progress-left">
-        <view class="progress-label">今日学习进度</view>
-        <view class="progress-bar">
-          <view class="progress-fill" style="width: {{progress}}%;"></view>
-        </view>
-      </view>
-      <view class="progress-right">
-        <text class="progress-value">{{progress}}</text>
-        <text class="progress-percent">%</text>
-      </view>
-    </view>
-  </view>
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{isLoading}}">加载中...</view>
 
-  <!-- 板块4：学习任务流区（高度自适应） -->
-  <view class="tasks-section">
-    <view class="tasks-title">今日学习任务</view>
-    <scroll-view class="tasks-list" scroll-y="true" style="max-height: 600rpx;">
-      <view class="task-item clickable" 
-            wx:for="{{taskList}}" 
-            wx:key="id"
-            bindtap="onTaskTap"
-            data-id="{{item.id}}">
-        <view class="task-left">
-          <view class="task-icon" style="background-color: {{item.color}};"></view>
-          <view class="task-info">
-            <view class="task-name">{{item.name}}</view>
-            <view class="task-desc">{{item.desc}}</view>
-          </view>
-        </view>
-        <view class="task-right">
-          <view class="task-btn {{item.completed ? 'completed' : 'incomplete'}}">
-            {{item.completed ? '已完成' : '开始学习'}}
-          </view>
-        </view>
-      </view>
-    </scroll-view>
-  </view>
-
-  <!-- 板块5：底部悬浮操作栏（高度100rpx，固定定位） -->
-  <view class="bottom-bar">
-    <view class="bottom-content">
-      <view class="bottom-left">
-        <view class="primary-btn">+ 新建学习计划</view>
-      </view>
-      <view class="bottom-right">
-        <view class="icon-btn">
-          <text class="icon">📊</text>
-        </view>
-        <view class="icon-btn">
-          <text class="icon">⚙️</text>
-        </view>
-      </view>
-    </view>
-  </view>
-  
-  <!-- AI助手悬浮按钮 -->
+  <!-- AI悬浮入口（全局组件，所有页面都引入） -->
   <ai-float-button />
 </view>

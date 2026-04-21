@@ -1,0 +1,52 @@
+/* 自定义底部导航栏样式 - 时雨学库UI2.0 */
+.custom-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100rpx + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  border-top: 1rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 -4rpx 16rpx rgba(139, 92, 246, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 999;
+  box-sizing: border-box;
+}
+
+.tab-item {
+  flex: 1;
+  height: 100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  transition: all 0.2s ease;
+}
+
+.tab-icon {
+  font-size: 40rpx;
+  line-height: 40rpx;
+}
+
+.tab-text {
+  font-size: 28rpx;
+  line-height: 28rpx;
+  color: #94A3B8;
+  font-weight: 400;
+}
+
+.tab-item.active .tab-text {
+  color: #8B5CF6;
+  font-weight: 500;
+}
+
+/* 点击反馈 */
+.tab-item:active {
+  transform: scale(0.95);
+}

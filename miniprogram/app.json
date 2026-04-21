@@ -16,10 +16,11 @@
     "backgroundColor": "#FFF5F9"
   },
   "tabBar": {
+    "custom": true,
     "color": "#94A3B8",
     "selectedColor": "#8B5CF6",
     "borderStyle": "black",
-    "backgroundColor": "#ffffff",
+    "backgroundColor": "rgba(255,255,255,0.8)",
     "list": [
       {
         "pagePath": "pages/index/index",

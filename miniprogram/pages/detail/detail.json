@@ -2,8 +2,8 @@
   "usingComponents": {
     "ai-float-button": "/components/ai-float-button/ai-float-button"
   },
-  "navigationBarTextStyle": "white",
-  "navigationBarBackgroundColor": "#8B5CF6",
+  "navigationBarTextStyle": "black",
+  "navigationBarBackgroundColor": "#FFF5F9",
   "navigationBarTitleText": "分类资料",
   "enablePullDownRefresh": true,
   "onReachBottomDistance": 50

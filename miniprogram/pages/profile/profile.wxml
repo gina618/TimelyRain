@@ -1,23 +1,27 @@
-<view class="container">
-  <!-- ========== UI 2.0 3D装饰元素 ========== -->
-  <!-- 个人中心专属装饰：悬浮球体 -->
-  <view class="deco-ball-profile-1 deco-ball blue"></view>
-  <view class="deco-ball-profile-2 deco-ball pink"></view>
-  
-  <!-- 用户头部 -->
-  <view class="profile-header">
+<view class="page-container">
+  <!-- 用户信息区 -->
+  <view class="profile-header glass-card">
+    <view class="avatar" bindtap="onAvatarTap">
+      <!-- 薄荷绿渐变默认头像 -->
+      <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill"></image>
+      <view wx:else class="avatar-img">👤</view>
+      <view class="identity-badge {{isAdminUser ? 'badge-admin' : 'badge-student'}}">{{badgeText}}</view>
+    </view>
     <view class="user-info">
-      <view class="avatar-box" bindtap="onAvatarTap">
-        <view class="avatar">
-          <image wx:if="{{avatarUrl}}" class="avatar-image" src="{{avatarUrl}}" mode="aspectFill"></image>
-          <text wx:else>👤</text>
+      <text class="username">{{identityText}}</text>
+      <view class="stats">
+        <view class="stat-item">
+          <text class="stat-num">{{uploadCount}}</text>
+          <text class="stat-label">上传</text>
         </view>
-        <view class="identity-badge {{isAdminUser ? 'badge-admin' : 'badge-student'}}">{{badgeText}}</view>
-        <view class="avatar-tip">点我更新头像</view>
-      </view>
-      <view class="user-detail">
-        <view class="user-name">{{identityText}}</view>
-        <view class="user-desc">{{userDesc}}</view>
+        <view class="stat-item">
+          <text class="stat-num">{{collectCount}}</text>
+          <text class="stat-label">收藏</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num">{{downloadCount}}</text>
+          <text class="stat-label">下载</text>
+        </view>
       </view>
     </view>
     <view class="logout-btn" bindtap="onLogout">
@@ -25,91 +29,40 @@
     </view>
   </view>
 
-  <!-- 统计数据 -->
-  <view class="stats-section">
-    <view class="stat-card">
-      <view class="stat-number">{{collectCount}}</view>
-      <view class="stat-label">收藏</view>
+  <!-- 功能菜单 -->
+  <view class="menu-wrapper">
+    <view class="menu-item glass-card" bindtap="goToMyUpload">
+      <text class="menu-title">我的上传</text>
+      <text class="menu-arrow">></text>
     </view>
-    <view class="stat-card">
-      <view class="stat-number">{{uploadCount}}</view>
-      <view class="stat-label">上传</view>
+    <view class="menu-item glass-card" bindtap="goToMyCollect">
+      <text class="menu-title">我的收藏</text>
+      <text class="menu-arrow">></text>
     </view>
-    <view class="stat-card">
-      <view class="stat-number">{{viewCount}}</view>
-      <view class="stat-label">浏览</view>
-    </view>
-  </view>
-
-  <!-- 菜单项 -->
-  <view class="menu-section">
-    <view class="menu-item" bindtap="onMenuTap" data-key="collected" hover-class="btn-active">
-      <view class="menu-icon">❤️</view>
-      <view class="menu-text">我的收藏</view>
-      <view class="menu-arrow">></view>
-    </view>
-    <view class="menu-item" bindtap="onMenuTap" data-key="downloaded" hover-class="btn-active">
-      <view class="menu-icon">📥</view>
-      <view class="menu-text">我的下载</view>
-      <view class="menu-arrow">></view>
-    </view>
-    <view class="menu-item" bindtap="navToMyUpload" hover-class="btn-active">
-      <view class="menu-icon">📤</view>
-      <view class="menu-text">我的上传</view>
-      <view class="menu-arrow">></view>
+    <view class="menu-item glass-card" bindtap="goToSetting">
+      <text class="menu-title">设置</text>
+      <text class="menu-arrow">></text>
     </view>
   </view>
 
-  <!-- 设置菜单 -->
-  <view class="menu-section" style="margin-top: 32rpx;">
-    <view class="menu-item" bindtap="onMenuTap" data-key="settings" hover-class="btn-active">
-      <view class="menu-icon">⚙️</view>
-      <view class="menu-text">设置</view>
-      <view class="menu-arrow">></view>
-    </view>
-    <view class="menu-item" bindtap="onMenuTap" data-key="about" hover-class="btn-active">
-      <view class="menu-icon">ℹ️</view>
-      <view class="menu-text">关于</view>
-      <view class="menu-arrow">></view>
-    </view>
-    <view class="menu-item" bindtap="onMenuTap" data-key="feedback" hover-class="btn-active">
-      <view class="menu-icon">💬</view>
-      <view class="menu-text">反馈</view>
-      <view class="menu-arrow">></view>
-    </view>
-  </view>
-
-  <!-- 我的收藏列表 -->
-  <view class="list-section" wx:if="{{showCollected}}">
-    <view class="list-header">
-      <view class="list-title">我的收藏 ({{collectCount}})</view>
-      <view class="btn btn-secondary" bindtap="onClearCollected" wx:if="{{collectCount > 0}}" style="font-size: 24rpx; padding: 4rpx 12rpx;">清空</view>
-    </view>
-    <view wx:if="{{collectCount > 0}}">
-      <view class="list-item card" wx:for="{{collectedMaterials}}" wx:key="id" bindtap="onMaterialTap" data-id="{{item.id}}" hover-class="btn-active">
-        <view class="list-item-title">{{item.title}}</view>
-        <view class="list-item-author">{{item.authorDisplayName || item.author || '细无声'}}</view>
+  <!-- 我的上传列表 -->
+  <view class="my-upload-wrapper">
+    <text class="section-title">最近上传</text>
+    <view class="file-list-wrapper">
+      <view class="file-item glass-card" wx:for="{{myUploadList}}" wx:key="_id" bindtap="goToDetail" data-item="{{item}}">
+        <view class="file-tag {{item.fileType}}">{{item.fileType === 'pdf' ? 'PDF' : (item.fileType === 'word' ? 'DOC' : (item.fileType === 'image' ? 'PIC' : 'FILE'))}}</view>
+        <view class="file-info">
+          <text class="file-name">{{item.title}}</text>
+          <view class="file-meta">
+            <text class="meta-text">分类：{{item.categoryId}}</text>
+            <text class="meta-text">{{item.createTimeText || '未知时间'}}</text>
+            <text class="meta-text">下载 {{item.downloadCount || 0}}</text>
+          </view>
+        </view>
       </view>
     </view>
-    <view wx:else style="padding: 32rpx; text-align: center; color: #999;">暂无收藏资料</view>
   </view>
 
-  <!-- 我的下载列表 -->
-  <view class="list-section" wx:if="{{showDownloaded}}">
-    <view class="list-header">
-      <view class="list-title">我的下载</view>
-      <view class="btn btn-secondary" bindtap="onClearDownloaded" wx:if="{{downloadedMaterials.length > 0}}" style="font-size: 24rpx; padding: 4rpx 12rpx;">清空</view>
-    </view>
-    <view wx:if="{{downloadedMaterials.length > 0}}">
-      <view class="list-item card" wx:for="{{downloadedMaterials}}" wx:key="id" bindtap="onMaterialTap" data-id="{{item.id}}" hover-class="btn-active">
-        <view class="list-item-title">{{item.title}}</view>
-        <view class="list-item-author">{{item.authorDisplayName || item.author || '细无声'}}</view>
-      </view>
-    </view>
-    <view wx:else style="padding: 32rpx; text-align: center; color: #999;">暂无下载记录</view>
-  </view>
-
-
-
-  <view class="bottom-gap"></view>
+  <!-- AI悬浮入口 -->
+  <ai-float-button />
 </view>

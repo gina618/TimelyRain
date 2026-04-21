@@ -1,70 +1,50 @@
 /**app.wxss**/
 
-/* ========== 时雨学库 UI 2.0 · 玻璃拟态视觉DNA ========== */
-/* 设计系统：浅色粉紫主题、玻璃拟态材质、40rpx统一超大圆角、薄荷青功能点缀 */
+/* ========== 时雨学库 UI 2.0 最终执行规格书 V2.0 ========== */
+/* 设计系统：功能去伪存真，视觉统一落地 */
 page {
-  /* ===== 2.1 全局背景色 ===== */
-  --bg-page: linear-gradient(135deg, #FFF5F9 0%, #F5F0FF 100%);
-  --bg-card: rgba(255, 255, 255, 0.7);
-  --bg-mask: rgba(245, 240, 255, 0.8);
+  /* 背景色 */
+  --bg-primary: linear-gradient(135deg, #FFF5F9 0%, #F5F0FF 100%);
+  --bg-glass: rgba(255, 255, 255, 0.7);
+  --bg-glass-light: rgba(255, 255, 255, 0.5);
   
-  /* ===== 2.2 品牌与功能色 ===== */
-  --gradient-primary: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
-  --color-success: #2DD4BF;
-  --color-warning: #F97316;
-  --color-error: #EF4444;
-  --color-social: #EC4899;
+  /* 品牌色 */
+  --primary-gradient: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+  --primary-color: #8B5CF6;
+  --success-color: #2DD4BF; /* 薄荷青 */
+  --warning-color: #F97316;
+  --danger-color: #EF4444;
   
-  /* ===== 2.3 文字色阶 ===== */
-  --text-primary: #1E293B;
-  --text-secondary: #475569;
-  --text-tertiary: #94A3B8;
-  --text-disabled: #CBD5E1;
+  /* 文字色 */
+  --text-title: #1E293B;
+  --text-body: #475569;
+  --text-aux: #94A3B8;
+  --text-white: #FFFFFF;
   
-  /* ===== 2.4 边框与阴影色 ===== */
-  --border-glass: rgba(255, 255, 255, 0.9);
-  --shadow-card: rgba(139, 92, 246, 0.1);
-  --shadow-button: rgba(139, 92, 246, 0.3);
-  --shadow-active: rgba(139, 92, 246, 0.15);
+  /* 材质参数 */
+  --blur-level: 20rpx;
+  --border-glass: 2rpx solid rgba(255, 255, 255, 0.9);
+  --radius-primary: 40rpx;
+  --shadow-card: 0 8rpx 32rpx rgba(139, 92, 246, 0.1);
+  --shadow-btn: 0 8rpx 24rpx rgba(139, 92, 246, 0.3);
+  --shadow-success: 0 8rpx 24rpx rgba(45, 212, 191, 0.3);
   
-  /* ===== 3.1 玻璃拟态核心参数 ===== */
-  --blur-card: 20rpx;
-  --blur-bg: 40rpx;
-  --radius-xl: 48rpx;
-  --radius-lg: 40rpx;
-  --radius-md: 24rpx;
-  --radius-sm: 16rpx;
-  --radius-circle: 50%;
-  --border-width: 2rpx;
+  /* 间距 */
+  --padding-page: 32rpx;
+  --gap-card: 24rpx;
+  --padding-card: 32rpx;
   
-  /* ===== 4.1 全局间距体系 ===== */
-  --spacing-page-h: 32rpx;
-  --spacing-page-v: 24rpx;
-  --spacing-card: 24rpx;
-  --spacing-inner: 32rpx;
-  --spacing-icon-text: 12rpx;
-  --spacing-2xl: 80rpx;
-  --spacing-xl: 64rpx;
-  --spacing-lg: 48rpx;
-  --spacing-md: 32rpx;
-  --spacing-sm: 24rpx;
-  --spacing-xs: 16rpx;
-  --spacing-2xs: 8rpx;
-  
-  /* ===== 4.2 字体大小规范 ===== */
-  --font-size-h1: 36rpx;
-  --font-size-h2: 32rpx;
+  /* 字体 */
+  --font-size-title: 36rpx;
+  --font-size-subtitle: 32rpx;
   --font-size-body: 28rpx;
-  --font-size-caption: 24rpx;
-  --font-size-tag: 20rpx;
-  --font-weight-bold: 700;
-  --font-weight-medium: 500;
+  --font-size-aux: 24rpx;
+  --font-weight-bold: 500;
   --font-weight-normal: 400;
-  --line-height-normal: 1.5;
   
   /* ===== 全局初始化 ===== */
-  background: var(--bg-page);
-  color: var(--text-primary);
+  background: var(--bg-primary);
+  color: var(--text-title);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   padding: 0;
   margin: 0;

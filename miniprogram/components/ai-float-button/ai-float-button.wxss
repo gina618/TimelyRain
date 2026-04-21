@@ -1,138 +1,88 @@
-/* AI助手悬浮按钮组件样式 */
-/* 设计系统：薄荷青玻璃质感，雨滴图标，可拖动 */
-
-.ai-float-container {
+/* AI悬浮按钮组件样式 - 时雨学库UI2.0 */
+.ai-float-area {
   position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
   z-index: 9999;
+  pointer-events: none;
+}
+
+.ai-float-button {
   pointer-events: auto;
+  transition: all 0.3s ease;
+  animation: breath 3s ease-in-out infinite;
+  z-index: 9999;
 }
 
-/* 展开状态 */
-.ai-expanded {
+/* 收起状态 - 纯圆形 */
+.ai-float-button.collapsed {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: rgba(45, 212, 191, 0.8);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8rpx 24rpx rgba(45, 212, 191, 0.4);
   display: flex;
   align-items: center;
+  justify-content: center;
+}
+
+/* 展开状态 - 圆角矩形 */
+.ai-float-button.expanded {
+  width: 400rpx;
+  height: 88rpx;
+  border-radius: 44rpx;
+  background: rgba(45, 212, 191, 0.8);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  border: 2rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8rpx 24rpx rgba(45, 212, 191, 0.4);
+}
+
+.ai-button-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 16rpx;
-  animation: fadeInExpand 0.3s ease;
+  padding: 0 24rpx;
+  box-sizing: border-box;
 }
 
-@keyframes fadeInExpand {
-  0% {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+.ai-icon {
+  font-size: 48rpx;
+  flex-shrink: 0;
 }
 
-/* AI入口卡片 */
-.ai-entry-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(var(--blur-card));
-  -webkit-backdrop-filter: blur(var(--blur-card));
-  border: var(--border-width) solid var(--border-glass);
-  border-radius: var(--radius-lg);
-  padding: 16rpx 24rpx;
-  box-shadow: 0 8rpx 32rpx var(--shadow-card);
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  transition: all 0.2s ease;
-  min-width: 240rpx;
+.ai-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 500;
 }
 
-.ai-entry-card:active {
+/* 点击反馈 */
+.ai-float-button:active {
   transform: scale(0.96);
-  box-shadow: 0 4rpx 16rpx var(--shadow-active);
-  background: rgba(45, 212, 191, 0.1);
-  border-color: rgba(45, 212, 191, 0.3);
-}
-
-.ai-entry-icon {
-  font-size: 32rpx;
-  width: 48rpx;
-  height: 48rpx;
-  background: var(--color-success);
-  border-radius: var(--radius-circle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  box-shadow: 0 4rpx 12rpx rgba(45, 212, 191, 0.3);
-}
-
-.ai-entry-text {
-  font-size: var(--font-size-body);
-  color: var(--text-primary);
-  font-weight: var(--font-weight-medium);
-  white-space: nowrap;
-}
-
-/* 主按钮 - 薄荷青玻璃质感 */
-.ai-main-button {
-  width: 96rpx;
-  height: 96rpx;
-  background: var(--color-success);
-  backdrop-filter: blur(var(--blur-card));
-  -webkit-backdrop-filter: blur(var(--blur-card));
-  border-radius: var(--radius-circle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 12rpx 32rpx rgba(45, 212, 191, 0.4);
-  border: var(--border-width) solid rgba(255, 255, 255, 0.3);
-  transition: all 0.2s ease;
-  position: relative;
-  z-index: 10000;
-}
-
-.ai-main-button:active {
-  transform: scale(0.92);
-  box-shadow: 0 6rpx 20rpx rgba(45, 212, 191, 0.5);
-}
-
-.ai-button-icon {
-  font-size: 40rpx;
-  color: #ffffff;
   transition: all 0.2s ease;
 }
 
-/* 收起状态 */
-.ai-collapsed {
-  animation: fadeInCollapse 0.3s ease;
-}
-
-@keyframes fadeInCollapse {
+/* 呼吸动效 */
+@keyframes breath {
   0% {
-    opacity: 0;
-    transform: scale(0.8);
+    transform: translateY(0rpx);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-20rpx);
+    opacity: 1;
   }
   100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* 拖动反馈 */
-.ai-main-button.dragging {
-  opacity: 0.8;
-  box-shadow: 0 16rpx 40rpx rgba(45, 212, 191, 0.6);
-}
-
-/* 响应式适配 */
-@media (max-width: 750rpx) {
-  .ai-entry-card {
-    min-width: 200rpx;
-    padding: 12rpx 20rpx;
-  }
-  
-  .ai-main-button {
-    width: 80rpx;
-    height: 80rpx;
-  }
-  
-  .ai-button-icon {
-    font-size: 32rpx;
+    transform: translateY(0rpx);
+    opacity: 0.8;
   }
 }

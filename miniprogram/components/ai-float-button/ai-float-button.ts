@@ -1,3 +1,4 @@
+// AI悬浮按钮组件逻辑 - 时雨学库UI2.0
 Component({
   properties: {
     // 是否显示组件
@@ -16,7 +17,7 @@ Component({
   },
 
   data: {
-    // 是否展开
+    // 是否展开（保留兼容）
     isExpanded: false,
     // 当前位置
     position: {
@@ -25,12 +26,12 @@ Component({
     },
     // 拖动状态
     isDragging: false,
-    // 拖动起始位置
-    startX: 0,
-    startY: 0,
     // 屏幕尺寸
     windowWidth: 750,
-    windowHeight: 1334
+    windowHeight: 1334,
+    // 按钮尺寸
+    buttonWidth: 120,
+    buttonHeight: 120
   },
 
   lifetimes: {
@@ -44,7 +45,7 @@ Component({
           x: this.properties.defaultPosition.x,
           y: Math.min(
             this.properties.defaultPosition.y,
-            systemInfo.windowHeight - 150 // 确保不超出屏幕底部
+            systemInfo.windowHeight - 200 // 确保不超出屏幕底部
           )
         }
       })
@@ -55,67 +56,37 @@ Component({
   },
 
   methods: {
-    // 切换展开/收起状态
-    toggleExpanded() {
+    // 按钮点击事件
+    onButtonTap() {
       if (this.data.isDragging) return
       
-      this.setData({
-        isExpanded: !this.data.isExpanded
-      })
-      
-      // 收起时保存位置到本地存储
-      if (!this.data.isExpanded) {
-        this.savePositionToStorage()
-      }
-    },
-
-    // AI入口点击事件
-    onAiEntryTap() {
+      // 直接跳转到AI助手页面
       wx.navigateTo({
         url: '/pages/ai/ai'
       })
-      this.setData({
-        isExpanded: false
-      })
     },
 
-    // 触摸移动事件 - 实现拖动
-    onTouchMove(e: any) {
-      if (!this.data.isExpanded) return
-      
-      const touch = e.touches[0]
-      const { windowWidth, windowHeight } = this.data
-      
-      if (!this.data.isDragging) {
-        this.setData({
-          isDragging: true,
-          startX: touch.clientX - this.data.position.x,
-          startY: touch.clientY - this.data.position.y
-        })
-      }
-      
-      // 计算新位置，限制在屏幕范围内
-      let newX = touch.clientX - this.data.startX
-      let newY = touch.clientY - this.data.startY
-      
-      // 限制在屏幕范围内
-      newX = Math.max(0, Math.min(newX, windowWidth - 100)) // 100rpx为按钮宽度
-      newY = Math.max(0, Math.min(newY, windowHeight - 100)) // 100rpx为按钮高度
-      
-      this.setData({
-        position: {
-          x: newX,
-          y: newY
-        }
-      })
-    },
-
-    // 触摸结束事件
+    // 触摸结束事件 - 实现吸附边缘
     onTouchEnd() {
       if (this.data.isDragging) {
+        const { windowWidth, position, buttonWidth } = this.data
+        // 计算吸附位置 - 吸附到左右边缘
+        const centerX = position.x + buttonWidth / 2
+        let newX = position.x
+        
+        if (centerX < windowWidth / 2) {
+          // 吸附到左边缘
+          newX = 20
+        } else {
+          // 吸附到右边缘
+          newX = windowWidth - buttonWidth - 20
+        }
+
         this.setData({
-          isDragging: false
+          isDragging: false,
+          'position.x': newX
         })
+        
         // 保存位置到本地存储
         this.savePositionToStorage()
       }
@@ -135,11 +106,11 @@ Component({
       try {
         const savedPosition = wx.getStorageSync('aiFloatButtonPosition')
         if (savedPosition) {
-          const { windowWidth, windowHeight } = this.data
+          const { windowWidth, windowHeight, buttonWidth, buttonHeight } = this.data
           // 确保位置在屏幕范围内
           const validatedPosition = {
-            x: Math.max(0, Math.min(savedPosition.x, windowWidth - 100)),
-            y: Math.max(0, Math.min(savedPosition.y, windowHeight - 100))
+            x: Math.max(20, Math.min(savedPosition.x, windowWidth - buttonWidth - 20)),
+            y: Math.max(100, Math.min(savedPosition.y, windowHeight - buttonHeight - 200))
           }
           this.setData({
             position: validatedPosition
@@ -148,18 +119,6 @@ Component({
       } catch (error) {
         console.error('加载AI悬浮按钮位置失败:', error)
       }
-    },
-
-    // 重置到默认位置
-    resetToDefaultPosition() {
-      const { windowWidth, windowHeight } = this.data
-      this.setData({
-        position: {
-          x: windowWidth - 100,  // 右下角
-          y: windowHeight - 200   // 离底部一定距离
-        }
-      })
-      this.savePositionToStorage()
     }
   }
 })
