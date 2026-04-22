@@ -23,11 +23,31 @@ page {
   
   /* 材质参数 */
   --blur-level: 20rpx;
+  --blur-card: 20rpx;
   --border-glass: 2rpx solid rgba(255, 255, 255, 0.9);
+  --border-glass-color: rgba(255, 255, 255, 0.9);
+  --border-width: 2rpx;
   --radius-primary: 40rpx;
+  --radius-lg: 40rpx;
+  --radius-circle: 50%;
   --shadow-card: 0 8rpx 32rpx rgba(139, 92, 246, 0.1);
   --shadow-btn: 0 8rpx 24rpx rgba(139, 92, 246, 0.3);
+  --shadow-button: 0 8rpx 24rpx rgba(139, 92, 246, 0.3);
   --shadow-success: 0 8rpx 24rpx rgba(45, 212, 191, 0.3);
+
+  /* 兼容旧变量名 */
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --gradient-primary: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+  --color-success: #2DD4BF;
+  --text-secondary: #475569;
+  --text-tertiary: #94A3B8;
+  --text-disabled: #CBD5E1;
+  --spacing-inner: 32rpx;
+  --font-size-tag: 24rpx;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-size-h1: 36rpx;
+  --font-size-h2: 32rpx;
   
   /* 间距 */
   --padding-page: 32rpx;
@@ -73,7 +93,7 @@ page {
   background: var(--bg-card);
   backdrop-filter: blur(var(--blur-card));
   -webkit-backdrop-filter: blur(var(--blur-card));
-  border: var(--border-width) solid var(--border-glass);
+  border: var(--border-width) solid var(--border-glass-color);
   border-radius: var(--radius-lg);
   box-shadow: 0 8rpx 32rpx var(--shadow-card);
 }
@@ -111,7 +131,7 @@ page {
   background: var(--bg-card);
   backdrop-filter: blur(var(--blur-card));
   -webkit-backdrop-filter: blur(var(--blur-card));
-  border: var(--border-width) solid var(--border-glass);
+  border: var(--border-width) solid var(--border-glass-color);
   color: var(--text-secondary);
   font-size: var(--font-size-body);
   height: 88rpx;
@@ -165,7 +185,7 @@ page {
   background: var(--bg-card);
   backdrop-filter: blur(var(--blur-card));
   -webkit-backdrop-filter: blur(var(--blur-card));
-  border: var(--border-width) solid var(--border-glass);
+  border: var(--border-width) solid var(--border-glass-color);
   border-radius: var(--radius-lg);
   padding: 0 var(--spacing-inner);
   height: 88rpx;
@@ -192,7 +212,7 @@ page {
   background: var(--bg-card);
   backdrop-filter: blur(var(--blur-card));
   -webkit-backdrop-filter: blur(var(--blur-card));
-  border: var(--border-width) solid var(--border-glass);
+  border: var(--border-width) solid var(--border-glass-color);
   color: var(--text-secondary);
   font-size: var(--font-size-tag);
   padding: 12rpx 24rpx;
@@ -214,7 +234,7 @@ page {
   background: var(--bg-card);
   backdrop-filter: blur(var(--blur-card));
   -webkit-backdrop-filter: blur(var(--blur-card));
-  border: var(--border-width) solid var(--border-glass);
+  border: var(--border-width) solid var(--border-glass-color);
   border-radius: var(--radius-lg);
   box-shadow: 0 8rpx 32rpx var(--shadow-card);
   transition: all 0.2s ease;
@@ -225,22 +245,19 @@ page {
 }
 
 /* ========== 7.1 点击反馈（所有可交互元素必加） ========== */
-:active {
-  transform: scale(0.96);
-  transition: all 0.2s ease;
-}
+/* 已移除全局:active规则，避免影响页面渲染 */
 
 /* 文本样式 */
 .text-primary {
-  color: var(--text-primary);
+  color: var(--text-title);
 }
 
 .text-secondary {
-  color: var(--text-secondary);
+  color: var(--text-body);
 }
 
 .text-tertiary {
-  color: var(--text-tertiary);
+  color: var(--text-aux);
 }
 
 .text-disabled {

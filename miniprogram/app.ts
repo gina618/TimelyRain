@@ -23,23 +23,25 @@ async function checkCloudInit(app: any) {
 async function initCategories(app: any) {
   const db = wx.cloud.database()
   const fixedCategories = [
-    { _id: 'english', name: '大英' },
-    { _id: 'history', name: '近代史纲要' },
-    { _id: 'math_a1', name: '高数A1' },
-    { _id: 'c_language', name: '计概A/C语言' },
-    { _id: 'cet', name: '四六级' },
-    { _id: 'eng_comp', name: '大英赛' }
+    { _id: 'english', name: '大英', iconClass: '' },
+    { _id: 'history', name: '近代史纲要', iconClass: '' },
+    { _id: 'math_a1', name: '高数A1', iconClass: '' },
+    { _id: 'c_language', name: '计概A/C语言', iconClass: '' },
+    { _id: 'cet', name: '四六级', iconClass: '' },
+    { _id: 'eng_comp', name: '大英赛', iconClass: '' }
   ]
 
   // 先尝试 categories，再尝试 category
   const collNames = ['categories', 'category']
   let loadedCategories: any[] = []
+  let loadedCollectionName = 'categories'
 
   for (const name of collNames) {
     try {
       const res = await db.collection(name).get()
       if (res.data && res.data.length > 0) {
         loadedCategories = res.data
+        loadedCollectionName = name
         console.log(`initCategories: 从 ${name} 获取分类成功, count=`, loadedCategories.length)
         break
       }
@@ -65,6 +67,24 @@ async function initCategories(app: any) {
       console.error('initCategories 写入默认分类失败', err)
       loadedCategories = fixedCategories
     }
+  }
+
+  loadedCategories = (loadedCategories || []).map((item: any) => ({
+    ...item,
+    iconClass: item && item.iconClass ? String(item.iconClass) : ''
+  }))
+
+  // 回写缺失 iconClass 的分类，确保集合结构预留该字段。
+  try {
+    const patchTasks = loadedCategories
+      .filter((item: any) => item && item._id && !item.iconClass)
+      .map((item: any) => db.collection(loadedCollectionName).doc(item._id).update({ data: { iconClass: '' } }))
+    if (patchTasks.length > 0) {
+      await Promise.all(patchTasks)
+      console.log(`initCategories: 已回写 ${patchTasks.length} 条 iconClass 默认值`)
+    }
+  } catch (err) {
+    console.warn('initCategories: 回写 iconClass 默认值失败', err)
   }
 
   app.globalData.categories = loadedCategories

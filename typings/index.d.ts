@@ -8,7 +8,7 @@ interface IAppOption {
     userCollected: string[],
     userDownloaded: string[],
     userUploaded: string[],
-    categories: Array<{ _id: string, name: string }>,
+    categories: Array<{ _id: string, name: string, iconClass: string }>,
     materials: any[],
     cloudReady: boolean,
     initPromise?: Promise<void>

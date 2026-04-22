@@ -6,10 +6,10 @@
   width: 100%;
   height: calc(100rpx + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(20rpx);
-  -webkit-backdrop-filter: blur(20rpx);
-  border-top: 1rpx solid rgba(255, 255, 255, 0.9);
+  background: var(--bg-glass);
+  backdrop-filter: blur(var(--blur-level));
+  -webkit-backdrop-filter: blur(var(--blur-level));
+  border-top: var(--border-glass);
   box-shadow: 0 -4rpx 16rpx rgba(139, 92, 246, 0.05);
   display: flex;
   align-items: center;
@@ -30,19 +30,19 @@
 }
 
 .tab-icon {
-  font-size: 40rpx;
-  line-height: 40rpx;
+  font-size: 48rpx;
+  line-height: 48rpx;
 }
 
 .tab-text {
   font-size: 28rpx;
   line-height: 28rpx;
-  color: #94A3B8;
+  color: var(--text-aux);
   font-weight: 400;
 }
 
 .tab-item.active .tab-text {
-  color: #8B5CF6;
+  color: var(--primary-color);
   font-weight: 500;
 }
 

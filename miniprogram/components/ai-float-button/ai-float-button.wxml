@@ -1,25 +1,28 @@
 <!-- AI助手悬浮按钮组件 - 时雨学库UI2.0 -->
 <movable-area class="ai-float-area">
   <movable-view 
-    class="ai-float-button {{isExpanded ? 'expanded' : 'collapsed'}}"
+    class="ai-float-button {{isHidden ? 'hidden' : 'visible'}}"
     direction="all"
     x="{{position.x}}"
     y="{{position.y}}"
     damping="20"
     friction="1"
+    bindchange="onMove"
     bindtouchend="onTouchEnd"
     catchtap="onButtonTap"
+    catchlongpress="onLongPress"
+    catchtouchstart="onTouchStart"
     out-of-bounds="{{false}}"
   >
     <view class="ai-button-content">
-      <!-- 展开状态 -->
-      <view class="ai-expanded-content" wx:if="{{isExpanded}}">
-        <view class="ai-icon">💧</view>
-        <text class="ai-text">小雨点智能伴学</text>
+      <!-- 隐藏状态 - 迷你锚点 -->
+      <view class="ai-hidden-content" wx:if="{{isHidden}}">
+        <view class="ai-mini-icon">💧</view>
       </view>
-      <!-- 收起状态 -->
-      <view class="ai-collapsed-content" wx:else>
+      <!-- 正常状态 -->
+      <view class="ai-visible-content" wx:else>
         <view class="ai-icon">💧</view>
+        <text class="ai-text">小雨点</text>
       </view>
     </view>
   </movable-view>

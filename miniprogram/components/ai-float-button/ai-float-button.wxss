@@ -12,12 +12,11 @@
 .ai-float-button {
   pointer-events: auto;
   transition: all 0.3s ease;
-  animation: breath 3s ease-in-out infinite;
   z-index: 9999;
 }
 
-/* 收起状态 - 纯圆形 */
-.ai-float-button.collapsed {
+/* 正常状态 - 薄荷青玻璃态圆形 */
+.ai-float-button.visible {
   width: 120rpx;
   height: 120rpx;
   border-radius: 50%;
@@ -29,18 +28,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: breath 2s ease-in-out infinite;
 }
 
-/* 展开状态 - 圆角矩形 */
-.ai-float-button.expanded {
-  width: 400rpx;
-  height: 88rpx;
-  border-radius: 44rpx;
-  background: rgba(45, 212, 191, 0.8);
-  backdrop-filter: blur(20rpx);
-  -webkit-backdrop-filter: blur(20rpx);
-  border: 2rpx solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 8rpx 24rpx rgba(45, 212, 191, 0.4);
+/* 隐藏状态 - 迷你透明锚点 */
+.ai-float-button.hidden {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: rgba(45, 212, 191, 0.3);
+  backdrop-filter: blur(10rpx);
+  -webkit-backdrop-filter: blur(10rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+  opacity: 0.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .ai-button-content {
@@ -49,24 +52,30 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16rpx;
-  padding: 0 24rpx;
   box-sizing: border-box;
 }
 
 .ai-icon {
   font-size: 48rpx;
-  flex-shrink: 0;
+  color: #ffffff;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
 }
 
 .ai-text {
-  font-size: 28rpx;
+  font-size: 24rpx;
   color: #ffffff;
   font-weight: 500;
+  margin-left: 8rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.ai-mini-icon {
+  font-size: 12rpx;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 /* 点击反馈 */
-.ai-float-button:active {
+.ai-float-button.visible:active {
   transform: scale(0.96);
   transition: all 0.2s ease;
 }
@@ -78,11 +87,17 @@
     opacity: 0.8;
   }
   50% {
-    transform: translateY(-20rpx);
+    transform: translateY(-10rpx);
     opacity: 1;
   }
   100% {
     transform: translateY(0rpx);
     opacity: 0.8;
   }
+}
+
+/* 拖动状态 */
+.ai-float-button.dragging {
+  opacity: 0.9;
+  box-shadow: 0 12rpx 32rpx rgba(45, 212, 191, 0.6);
 }

@@ -6,17 +6,17 @@ Component({
       {
         pagePath: "/pages/index/index",
         text: "首页",
-        icon: "📚"
+        icon: "🏠"
       },
       {
         pagePath: "/pages/detail/detail",
         text: "分类",
-        icon: "📁"
+        icon: "📂"
       },
       {
         pagePath: "/pages/profile/profile",
         text: "个人中心",
-        icon: "👤"
+        icon: "🧑"
       }
     ]
   },
@@ -39,7 +39,13 @@ Component({
     // 更新选中的tab
     updateSelectedTab() {
       const pages = getCurrentPages()
+      if (!pages || pages.length === 0) {
+        return
+      }
       const currentPage = pages[pages.length - 1]
+      if (!currentPage || !currentPage.route) {
+        return
+      }
       const currentPath = `/${currentPage.route}`
       
       const selectedIndex = this.data.list.findIndex(item => item.pagePath === currentPath)
